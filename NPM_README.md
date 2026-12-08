@@ -8,13 +8,13 @@
   <a href="https://github.com/GkhanKINAY/postqueen-agent/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-2563EB?labelColor=15131C" alt="License: AGPL-3.0"></a>
 </p>
 
-<a href="https://docs.postqueen.ai/agents/grok-bot"><img src="https://raw.githubusercontent.com/GkhanKINAY/postqueen-app/main/.github/assets/showcase/announce-light.png" width="100%" alt="New: connect Grok Bot, Muse, ChatGPT, Claude or any AI agent to your socials."></a>
+<a href="https://docs.postqueen.ai/agents/grok-bot"><img src="https://raw.githubusercontent.com/GkhanKINAY/postqueen-app/main/.github/assets/showcase/announce-light.png" width="100%" alt="Connect Grok Bot, Muse, ChatGPT, Claude or any AI agent to your socials."></a>
 
 <p><a href="https://app.postqueen.ai/auth?utm_source=npm&utm_medium=readme&utm_campaign=postqueen-cli&utm_content=npm-button"><img src="https://raw.githubusercontent.com/GkhanKINAY/postqueen-app/main/.github/assets/showcase/btn-trial-light.png" width="351" alt="Start 7-day trial for $0"></a><a href="https://docs.postqueen.ai/agents/overview"><img src="https://raw.githubusercontent.com/GkhanKINAY/postqueen-app/main/.github/assets/showcase/btn-agent-light.png" width="325" alt="Connect your AI agent"></a></p>
 
 <sub><b>$0 due today.</b> A card is required, and you pay nothing if you cancel within 7 days.</sub>
 
-<a href="https://docs.postqueen.ai/agents/overview"><img src="https://raw.githubusercontent.com/GkhanKINAY/postqueen-app/main/.github/assets/showcase/works-light.png" width="100%" alt="Use the agent you already have: Grok Bot (new), Muse (new), OpenClaw, Hermes, Claude, ChatGPT, Grok, Perplexity, Claude Code, Codex, Cursor, Gemini CLI, VS Code, Devin Desktop, Zed, NanoClaw, Paperclip and any MCP app. Posts to 30+ networks."></a>
+<a href="https://docs.postqueen.ai/agents/overview"><img src="https://raw.githubusercontent.com/GkhanKINAY/postqueen-app/main/.github/assets/showcase/works-light.png" width="100%" alt="Use the agent you already have: Grok Bot, Muse, OpenClaw, Hermes, Claude, ChatGPT, Grok, Perplexity, Claude Code, Codex, Cursor, Gemini CLI, VS Code, Devin Desktop, Zed, NanoClaw, Paperclip and any MCP app. Posts to 30+ networks."></a>
 
 `postqueen` is the command line for PostQueen: schedule posts, upload media and read analytics from a terminal, a script or a coding agent.
 
@@ -56,6 +56,7 @@ No PostQueen account yet? [Start a 7-day trial, $0 due today](https://app.postqu
 | `posts:delete <id>` | Delete a post |
 | `posts:status <id>` | Move a post between draft and scheduled |
 | `posts:settings <id>` | Change the settings of a post that has not been published |
+| `posts:attachments <id>` | Replace the media of a post that has not been published: `-m` with the full new list of paths, or `--clear` to remove them all |
 | `posts:missing <id>` | List recent content on the network for a post that has no release ID |
 | `posts:connect <id>` | Connect a post to that content with `--release-id` |
 | `integrations:list` | List the connected channels |
@@ -65,11 +66,13 @@ No PostQueen account yet? [Start a 7-day trial, $0 due today](https://app.postqu
 | `analytics:platform <id>` | Channel analytics for the last 7 days, or `-d <days>` |
 | `analytics:post <id>` | Analytics for one post |
 | `upload <file>` | Upload an image or video and get its path |
+| `media:list` | List the media library, newest first, 18 files to a page: `--page`, `--search` |
+| `media:status <id>` | Check whether an uploaded video is ready to post: `processing`, `ready` or `failed` |
 | `auth:status` | Check which credentials the CLI uses and whether they work |
 | `auth:login` | Sign in through your browser and store a token. `--no-browser` prints the link instead of opening it. With `--auth-server` or `POSTQUEEN_AUTH_SERVER`, log in through a device-flow auth server you run yourself |
 | `auth:logout` | Remove the credentials `auth:login` stored |
 
-Media goes in two steps: `upload` returns a `path`, and that path goes into `posts:create -m`. The [command reference](https://docs.postqueen.ai/cli/command-reference) has every flag.
+Media goes in two steps: `upload` returns a `path`, and that path goes into `posts:create -m`. A video comes back `processing`: run `media:status <id>` until it is `ready`, and use the path that answer gives. `media:list` finds a file you uploaded before. The [command reference](https://docs.postqueen.ai/cli/command-reference) has every flag.
 
 ### Output
 

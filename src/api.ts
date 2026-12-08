@@ -164,6 +164,29 @@ export class PostQueenAPI {
     });
   }
 
+  async updatePostAttachments(postId: string, attachments: { id: string; path: string }[]) {
+    return this.request(`/public/v1/posts/${postId}/attachments`, {
+      method: 'PUT',
+      body: JSON.stringify({ attachments }),
+    });
+  }
+
+  async listMedia(page: number, search?: string) {
+    const query = new URLSearchParams({ page: String(page) });
+    if (search) {
+      query.set('search', search);
+    }
+    return this.request(`/public/v1/media?${query.toString()}`, {
+      method: 'GET',
+    });
+  }
+
+  async getMediaStatus(mediaId: string) {
+    return this.request(`/public/v1/media/${mediaId}/status`, {
+      method: 'GET',
+    });
+  }
+
   async getAnalytics(integrationId: string, date: string) {
     return this.request(`/public/v1/analytics/${integrationId}?date=${encodeURIComponent(date)}`, {
       method: 'GET',

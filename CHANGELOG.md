@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.34] - 2026-12-08
+
+### Added
+
+- `posts:attachments <id>` replaces the media of a post that has not been published (`PUT /public/v1/posts/:id/attachments`). `-m` takes the full new list of paths, comma-separated and repeatable, and `--clear` removes every attachment. Only the main post's media change; its content, settings and date stay. An empty `-m`, such as an unset shell variable, is refused instead of removing the media.
+- `media:list` pages through the media library, newest first, 18 files to a page (`GET /public/v1/media`), with `--page` and `--search`, so a file uploaded before can go on a post again.
+- `media:status <id>` says whether an uploaded video is `processing`, `ready` or `failed` (`GET /public/v1/media/:id/status`). A converted video gets a new path, and this answer carries it.
+- The skill, the README and the npm page describe the three commands.
+- `CONTRIBUTING.md`: setting up, where things live, and the steps for adding a command.
+
+### Changed
+
+- The Claude Code, Cursor and Grok Build manifests name the networks as PostQueen does: Google Business Profile, DEV and Listmonk instead of Google My Business, Dev.to and ListMonk, and they say channels instead of integrations. The Claude Code marketplace gives the plugin's real version, 2.0.34, instead of 1.0.0.
+- The npm keywords say what the package is (`social-media-scheduler`, `agent-skill`, `mcp`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `openclaw` and the main networks), and the homepage of the package and the plugins is https://postqueen.ai/cli.
+- The README's star pill links to the repository, because `/stargazers` asks a signed-out visitor to sign in, and the README and npm page drop the NEW pills on Grok Bot and Muse.
+
 ## [2.0.33] - 2026-11-26
 
 ### Changed

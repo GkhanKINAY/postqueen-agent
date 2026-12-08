@@ -239,6 +239,54 @@ export async function updatePostSettings(args: any) {
   }
 }
 
+export async function updatePostAttachments(args: any) {
+  const config = getConfig();
+  const api = new PostQueenAPI(config);
+
+  if (!args.id) {
+    console.error('❌ Post ID is required');
+    process.exit(1);
+  }
+
+  // -m can repeat: every path from every -m goes on the post, in order
+  const medias = Array.isArray(args.media) ? args.media : (args.media !== undefined ? [args.media] : []);
+  const paths = medias
+    .flatMap((media: string) => String(media).split(','))
+    .map((path: string) => path.trim())
+    .filter((path: string) => path);
+
+  if (args.clear && paths.length) {
+    console.error('❌ Pass either --media or --clear, not both');
+    process.exit(1);
+  }
+
+  // An empty --media, such as an unset shell variable, must not wipe the post's media
+  if (!args.clear && !paths.length) {
+    console.error('❌ --media has no paths. To remove every attachment, pass --clear instead');
+    process.exit(1);
+  }
+
+  // The id is a placeholder: PostQueen keeps the id of the media row with that path
+  const attachments = paths.map((path: string) => ({
+    id: Math.random().toString(36).substring(7),
+    path,
+  }));
+
+  try {
+    const result = await api.updatePostAttachments(args.id, attachments);
+    console.log(
+      attachments.length
+        ? `✅ Post ${args.id} now has ${attachments.length} attachment(s)`
+        : `✅ Post ${args.id} has no attachments now`
+    );
+    console.log(JSON.stringify(result, null, 2));
+    return result;
+  } catch (error: any) {
+    console.error('❌ Failed to update post attachments:', error.message);
+    process.exit(1);
+  }
+}
+
 export async function deletePost(args: any) {
   const config = getConfig();
   const api = new PostQueenAPI(config);

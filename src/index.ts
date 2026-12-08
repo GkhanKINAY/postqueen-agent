@@ -1,9 +1,10 @@
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
-import { createPost, listPosts, deletePost, getMissingContent, connectPost, changePostStatus, updatePostSettings } from './commands/posts';
+import { createPost, listPosts, deletePost, getMissingContent, connectPost, changePostStatus, updatePostSettings, updatePostAttachments } from './commands/posts';
 import { listIntegrations, listGroups, getIntegrationSettings, triggerIntegrationTool } from './commands/integrations';
 import { getAnalytics, getPostAnalytics } from './commands/analytics';
 import { uploadFile } from './commands/upload';
+import { listMedia, getMediaStatus } from './commands/media';
 import { authLogin, authLogout, authStatus, API_KEY_LOCATION } from './commands/auth';
 import type { Argv } from 'yargs';
 
@@ -230,6 +231,41 @@ yargs(hideBin(process.argv))
     updatePostSettings as any
   )
   .command(
+    'posts:attachments <id>',
+    'Replace the media of a post that has not been published (only the main post; content, settings and date stay)',
+    (yargs: Argv) => {
+      return yargs
+        .positional('id', {
+          describe: 'Post ID',
+          type: 'string',
+        })
+        .option('media', {
+          alias: 'm',
+          describe: 'Comma-separated media paths, from postqueen upload or media:list: the full new list, in order',
+          type: 'string',
+        })
+        .option('clear', {
+          describe: 'Remove every attachment from the post',
+          type: 'boolean',
+        })
+        .check((argv) => {
+          if (argv.media === undefined && !argv.clear) {
+            throw new Error('Either --media or --clear is required');
+          }
+          return true;
+        })
+        .example(
+          '$0 posts:attachments post-123 -m "$IMG1,$IMG2"',
+          'Give a scheduled post two images (each a path returned by postqueen upload)'
+        )
+        .example(
+          '$0 posts:attachments post-123 --clear',
+          'Remove every attachment from a draft'
+        );
+    },
+    updatePostAttachments as any
+  )
+  .command(
     'posts:connect <id>',
     'Connect a post to its published content by updating the release ID',
     (yargs: Argv) => {
@@ -390,6 +426,39 @@ yargs(hideBin(process.argv))
         .example('$0 upload ./image.png', 'Upload an image');
     },
     uploadFile as any
+  )
+  .command(
+    'media:list',
+    'List the media library, newest first, 18 files to a page',
+    (yargs: Argv) => {
+      return yargs
+        .option('page', {
+          alias: 'p',
+          describe: 'Page to show, from 1 (default: 1). The answer says how many pages there are',
+          type: 'number',
+          default: 1,
+        })
+        .option('search', {
+          describe: 'Only files whose original name contains this text, in any case',
+          type: 'string',
+        })
+        .example('$0 media:list', 'The 18 newest files')
+        .example('$0 media:list --search launch --page 2', 'The second page of files named like "launch"');
+    },
+    listMedia as any
+  )
+  .command(
+    'media:status <id>',
+    'Check whether an uploaded video is ready to post',
+    (yargs: Argv) => {
+      return yargs
+        .positional('id', {
+          describe: 'Media ID, from postqueen upload',
+          type: 'string',
+        })
+        .example('$0 media:status media-123', 'processing, ready (post it with the path from this answer) or failed');
+    },
+    getMediaStatus as any
   )
   .command(
     'auth:login',

@@ -1,6 +1,6 @@
 {
   "name": "postqueen",
-  "version": "2.0.33",
+  "version": "2.0.34",
   "description": "PostQueen CLI: schedule posts, upload media and read analytics across 30+ networks from a terminal, a script or a coding agent.",
   "main": "dist/index.js",
   "bin": {
@@ -26,16 +26,26 @@
     "postqueen",
     "cli",
     "social-media",
+    "social-media-scheduler",
+    "schedule-posts",
     "scheduling",
     "automation",
     "ai-agent",
-    "command-line",
+    "agent-skill",
+    "mcp",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "openclaw",
+    "x",
     "twitter",
     "linkedin",
-    "facebook",
     "instagram",
     "tiktok",
-    "youtube"
+    "youtube",
+    "threads",
+    "bluesky"
   ],
   "author": "PostQueen",
   "license": "AGPL-3.0",
@@ -43,7 +53,7 @@
     "type": "git",
     "url": "https://github.com/GkhanKINAY/postqueen-agent.git"
   },
-  "homepage": "https://postqueen.ai",
+  "homepage": "https://postqueen.ai/cli",
   "bugs": {
     "url": "https://github.com/GkhanKINAY/postqueen-agent/issues"
   },

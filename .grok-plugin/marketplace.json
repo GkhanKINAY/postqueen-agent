@@ -1,19 +1,19 @@
 {
   "name": "postqueen-agent",
-  "description": "PostQueen social media automation for AI agents: schedule and publish posts across 30+ platforms",
+  "description": "PostQueen social media automation for AI agents: schedule and publish posts across 30+ networks",
   "owner": {
     "name": "PostQueen"
   },
   "plugins": [
     {
       "name": "postqueen",
-      "description": "PostQueen social media automation. Schedule posts, manage integrations, upload media, and track analytics across 30+ platforms including X, LinkedIn, YouTube, TikTok, and Instagram.",
+      "description": "PostQueen social media automation. Schedule posts, manage channels, upload media and read analytics across 30+ networks, including X, LinkedIn, YouTube, TikTok and Instagram.",
       "category": "productivity",
       "source": {
         "type": "local",
         "path": "./"
       },
-      "homepage": "https://postqueen.ai",
+      "homepage": "https://postqueen.ai/cli",
       "keywords": [
         "postqueen",
         "social media scheduler",

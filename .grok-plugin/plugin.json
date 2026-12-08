@@ -1,12 +1,12 @@
 {
   "name": "postqueen",
-  "version": "2.0.33",
-  "description": "PostQueen social media automation. Schedule posts, manage integrations, upload media, and track analytics across 30+ platforms including X, LinkedIn, YouTube, TikTok, and Instagram.",
+  "version": "2.0.34",
+  "description": "PostQueen social media automation. Schedule posts, manage channels, upload media and read analytics across 30+ networks, including X, LinkedIn, YouTube, TikTok and Instagram.",
   "author": {
     "name": "PostQueen",
     "url": "https://github.com/GkhanKINAY"
   },
-  "homepage": "https://postqueen.ai",
+  "homepage": "https://postqueen.ai/cli",
   "repository": "https://github.com/GkhanKINAY/postqueen-agent",
   "license": "AGPL-3.0",
   "logo": "assets/logo.svg",
