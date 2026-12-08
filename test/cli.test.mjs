@@ -62,6 +62,12 @@ before(async () => {
       } else if (req.method === 'POST' && url.pathname === '/public/v1/posts') {
         res.statusCode = 201
         res.end(JSON.stringify([{ postId: 'post-1' }]))
+      } else if (req.method === 'PUT' && /^\/public\/v1\/posts\/[^/]+\/attachments$/.test(url.pathname)) {
+        res.end(JSON.stringify({ postId: url.pathname.split('/')[4], publishDate: date }))
+      } else if (req.method === 'GET' && url.pathname === '/public/v1/media') {
+        res.end(JSON.stringify({ pages: 3, results: [{ id: 'media-1', name: 'a.png', originalName: 'launch.png', path: 'https://uploads.example/a.png' }] }))
+      } else if (req.method === 'GET' && url.pathname === '/public/v1/media/media-1/status') {
+        res.end(JSON.stringify({ id: 'media-1', status: 'ready', path: 'https://uploads.example/a.mp4', processingError: null }))
       } else {
         // Like PostQueen's API, which has no /device/* routes
         res.statusCode = 404
@@ -160,6 +166,72 @@ test('an empty integration ID is caught before the API call', async () => {
   assert.equal(code, 1)
   assert.match(stderr, /^❌ Empty integration ID in --integrations "int-1,"\n/)
   assert.equal(requests.length, 0)
+})
+
+function sentAttachments() {
+  const put = requests.find((r) => r.method === 'PUT')
+  return { path: put.path, attachments: JSON.parse(put.body).attachments }
+}
+
+test('posts:attachments sends the paths of every -m as the full new list', async () => {
+  const { code, stdout } = await run(['posts:attachments', 'post-7', '-m', 'a.png, b.png', '-m', 'c.png'])
+  assert.equal(code, 0)
+  const { path, attachments } = sentAttachments()
+  assert.equal(path, '/public/v1/posts/post-7/attachments')
+  assert.deepEqual(attachments.map((a) => a.path), ['a.png', 'b.png', 'c.png'])
+  for (const a of attachments) assert.equal(typeof a.id, 'string')
+  assert.match(stdout, /^✅ Post post-7 now has 3 attachment\(s\)\n/)
+})
+
+test('posts:attachments --clear removes every attachment', async () => {
+  const { code, stdout } = await run(['posts:attachments', 'post-7', '--clear'])
+  assert.equal(code, 0)
+  assert.deepEqual(sentAttachments().attachments, [])
+  assert.match(stdout, /^✅ Post post-7 has no attachments now\n/)
+})
+
+test('posts:attachments refuses an empty --media instead of removing the media', async () => {
+  const { code, stderr } = await run(['posts:attachments', 'post-7', '-m', ''])
+  assert.equal(code, 1)
+  assert.equal(stderr, '❌ --media has no paths. To remove every attachment, pass --clear instead\n')
+  assert.equal(requests.length, 0)
+})
+
+test('posts:attachments needs --media or --clear', async () => {
+  const { code, stderr } = await run(['posts:attachments', 'post-7'])
+  assert.equal(code, 1)
+  assert.equal(stderr, '❌ Either --media or --clear is required. Run "postqueen posts:attachments --help" for usage.\n')
+  assert.equal(requests.length, 0)
+})
+
+test('media:list asks for page 1 unless told otherwise, and passes --search', async () => {
+  let result = await run(['media:list'])
+  assert.equal(result.code, 0)
+  assert.equal(requests[0].path, '/public/v1/media')
+  assert.equal(requests[0].query.get('page'), '1')
+  assert.equal(requests[0].query.has('search'), false)
+  assert.equal(JSON.parse(result.stdout.split('\n').slice(1).join('\n')).pages, 3)
+
+  requests = []
+  result = await run(['media:list', '--search', 'launch', '--page', '2'])
+  assert.equal(result.code, 0)
+  assert.equal(requests[0].query.get('page'), '2')
+  assert.equal(requests[0].query.get('search'), 'launch')
+})
+
+test('media:list refuses a page below 1 before calling the API', async () => {
+  const { code, stderr } = await run(['media:list', '--page', '0'])
+  assert.equal(code, 1)
+  assert.equal(stderr, '❌ --page must be a whole number from 1\n')
+  assert.equal(requests.length, 0)
+})
+
+test('media:status reads the status of one upload', async () => {
+  const { code, stdout } = await run(['media:status', 'media-1'])
+  assert.equal(code, 0)
+  assert.equal(requests[0].method, 'GET')
+  assert.equal(requests[0].path, '/public/v1/media/media-1/status')
+  assert.equal(JSON.parse(stdout.split('\n').slice(1).join('\n')).status, 'ready')
 })
 
 // Runs auth:login in its own empty home, answers the consent page the way the

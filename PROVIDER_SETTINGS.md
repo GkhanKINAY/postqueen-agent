@@ -241,7 +241,7 @@ postqueen posts:create \
 
 ### Other platforms
 
-Facebook, Pinterest, Discord, Slack, Dev.to, Hashnode, WordPress and the rest have their own settings. Pinterest requires a `board`, and Discord and Slack a `channel`, each an ID from `integrations:trigger`. `postqueen integrations:settings <integration-id>` prints any platform's full schema, rules and helper tools.
+Facebook, Pinterest, Discord, Slack, DEV, Hashnode, WordPress and the rest have their own settings. Pinterest requires a `board`, and Discord and Slack a `channel`, each an ID from `integrations:trigger`. `postqueen integrations:settings <integration-id>` prints any platform's full schema, rules and helper tools.
 
 ## Platforms Without Specific Settings
 

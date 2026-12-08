@@ -242,6 +242,12 @@ postqueen posts:status <post-id> --status schedule  # Promote a draft into the p
 # Do NOT include __type: the backend adds it automatically from the integration.
 postqueen posts:settings <post-id> --settings '{"content_posting_method":"DIRECT_POST"}'   # Switch a TikTok draft to direct publishing
 postqueen posts:settings <post-id> --settings '{"type":"unlisted"}'                       # Make a YouTube draft unlisted
+
+# Replace the media of a post that has not been published (main post only; content, settings and date stay).
+# -m is the FULL new list: anything you leave out is removed. Every new file goes through postqueen upload first (Rule 2),
+# or comes from media:list. --clear removes every attachment; an empty -m is refused.
+postqueen posts:attachments <post-id> -m "$IMG1,$IMG2"
+postqueen posts:attachments <post-id> --clear
 ```
 
 ### Analytics
@@ -305,6 +311,15 @@ postqueen upload image.jpg
 
 # Accepted: JPEG, PNG, GIF, WebP, AVIF, BMP, TIFF images and MP4 or MOV video.
 # PostQueen checks the file's real type; anything else is refused as "Unsupported file type."
+
+# A video comes back with "status": "processing" while PostQueen prepares it (seconds to minutes).
+# Ask again until it is "ready", then post the path from THAT answer: a converted file has a new path.
+# "failed" carries processingError: upload another file.
+postqueen media:status <media-id>
+
+# Reuse a file uploaded before instead of uploading it again (newest first, 18 to a page)
+postqueen media:list
+postqueen media:list --search launch --page 2
 
 # Workflow: Upload, extract the path, use it in a post
 VIDEO_PATH=$(postqueen upload video.mp4 | tail -n +2 | jq -r '.path')
