@@ -41,7 +41,7 @@ The model sees the PostQueen MCP tools under the `mcp__postqueen__` namespace, a
 
 | Tool | What it does |
 |---|---|
-| `mcp__postqueen__integrationList` | List connected channels (optionally filtered by group) |
+| `mcp__postqueen__integrationList` | List the channels (optionally filtered by group), with whether each is switched off, needs reconnecting or was never finished |
 | `mcp__postqueen__groupList` | List customer groups |
 | `mcp__postqueen__integrationConnectTool` | A link where the user connects a new channel (one channel, one hour) |
 | `mcp__postqueen__integrationSchema` | Posting rules, character limits, and required settings for a platform |
@@ -53,6 +53,7 @@ The model sees the PostQueen MCP tools under the `mcp__postqueen__` namespace, a
 | `mcp__postqueen__deletePostTool` | Delete a post. The agent is told to show the user which one and ask first. A published post stays on the network |
 | `mcp__postqueen__mediaStatusTool` | Whether a video uploaded from a link is ready to attach |
 | `mcp__postqueen__integrationAnalyticsTool` | A channel's own numbers per day, such as followers and impressions |
+| `mcp__postqueen__postAnalyticsTool` | One published post's numbers per day |
 | `mcp__postqueen__generateImageTool` | Generate an image for a post |
 | `mcp__postqueen__generateVideoOptions` / `videoFunctionTool` / `generateVideoTool` / `videoStatusTool` | Video generation options, generation, and the status of a video that is still rendering |
 

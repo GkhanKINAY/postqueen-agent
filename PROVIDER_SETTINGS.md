@@ -160,7 +160,8 @@ postqueen posts:create \
 ### Instagram (`instagram`)
 
 **Settings:**
-- `post_type` (required): `"post"`, `"reel"` or `"story"`
+- `post_type` (required): `"post"` or `"story"`. A post with one video is published as a Reel; `"reel"` is still accepted and publishes the same way as `"post"`
+- `made_with_ai` (optional): Boolean. Labels the post as AI generated, on posts, Reels, carousels and stories
 - `is_trial_reel` (optional): Boolean
 - `graduation_strategy` (optional): `"MANUAL"` or `"SS_PERFORMANCE"`
 - `collaborators` (optional): Array of collaborator objects with `label`

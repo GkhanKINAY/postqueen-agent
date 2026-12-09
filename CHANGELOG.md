@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The skill counts PostQueen's MCP tools as 28 with OAuth sign-in and 29 with the API key. PostQueen v3.6.189 added `postAnalyticsTool`, which reads one post's numbers per day.
+- The skill no longer says X connects only after the trial. Since PostQueen v3.6.189 the trial has the whole plan: X can be connected and posted to during it, paid from the workspace's credits.
+- The skill and the provider guides give Instagram's `post_type` as `post` or `story` (a post with one video goes out as a Reel, and `reel` is still accepted), and name `made_with_ai`, which labels stories too since v3.6.189.
+- The skill gives PostQueen's upload limits: images up to 10 MB, videos up to 1 GB.
+- The DeepSeek Harness plugin's skill and README say that `integrationList` also lists channels that cannot publish (`disabled`, `refreshNeeded`, `inBetweenSteps`), whose posts are saved but fail at their time, and they name `postAnalyticsTool`.
+
 ## [2.0.34] - 2026-12-08
 
 ### Added

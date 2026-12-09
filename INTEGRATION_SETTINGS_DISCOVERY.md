@@ -203,8 +203,8 @@ postqueen integrations:settings instagram-pqr678
 
 Returns:
 - Max length: 2,200 characters
-- Required settings: post_type (post, reel or story)
-- Optional: is_trial_reel, graduation_strategy, collaborators
+- Required settings: post_type (post or story; a post with one video goes out as a Reel, and reel is still accepted)
+- Optional: is_trial_reel, graduation_strategy, collaborators, audio, made_with_ai
 
 ## No Additional Settings Required
 
