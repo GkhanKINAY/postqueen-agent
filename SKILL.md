@@ -75,7 +75,7 @@ The command waits up to 10 minutes for the approval, so run it in the background
 
 PostQueen supports 30+ networks: X, LinkedIn and LinkedIn Page, Instagram, Facebook Page, Threads, YouTube, TikTok and TikTok Business, Pinterest, Google Business Profile, Bluesky, Mastodon, Tumblr, VK, Farcaster, Nostr, Lemmy, MeWe, Twitch, Kick, Dribbble, Telegram, Discord, Slack, Skool, Whop, Moltbook, WordPress, DEV, Hashnode and Listmonk. `postqueen integrations:list` shows which of them the workspace has connected.
 
-Two conditions come from the product itself: X connects once the workspace's 7-day trial ends, or right away if the trial is ended early, and Hashnode needs Hashnode Pro on the publication you connect.
+Two conditions come from the product itself: on PostQueen Cloud, posts to X are paid from the workspace's credits, during the 7-day trial too, and Hashnode needs Hashnode Pro on the publication you connect.
 
 ---
 
@@ -311,6 +311,7 @@ postqueen upload image.jpg
 
 # Accepted: JPEG, PNG, GIF, WebP, AVIF, BMP, TIFF images and MP4 or MOV video.
 # PostQueen checks the file's real type; anything else is refused as "Unsupported file type."
+# Images can be up to 10 MB and videos up to 1 GB; a larger file is refused ("This image is too large. Images can be up to 10 MB.").
 
 # A video comes back with "status": "processing" while PostQueen prepares it (seconds to minutes).
 # Ask again until it is "ready", then post the path from THAT answer: a converted file has a new path.
@@ -765,7 +766,8 @@ postqueen posts:create \
 # Upload image first (Instagram requires verified URLs!)
 IMAGE_URL=$(postqueen upload image.jpg | tail -n +2 | jq -r '.path')
 
-# post_type is required: post, reel or story
+# post_type is required: post or story. A post with one video goes out as a Reel
+# ("reel" is still accepted and publishes the same way). made_with_ai labels posts and stories.
 postqueen posts:create \
   -c "Caption #hashtag" \
   -s "2026-12-31T12:00:00Z" \
@@ -779,8 +781,8 @@ postqueen posts:create \
 
 An agent that calls tools instead of running shell commands can use PostQueen's MCP server:
 
-- With OAuth sign-in and no key: `https://api.postqueen.ai/mcp-oauth-dynamic`, 27 tools. A workspace admin approves the connection.
-- With the API key: `https://api.postqueen.ai/mcp` and the key in an `Authorization: Bearer` header, 28 tools. The user enters the key in the client's own settings, never in the conversation.
+- With OAuth sign-in and no key: `https://api.postqueen.ai/mcp-oauth-dynamic`, 28 tools. A workspace admin approves the connection.
+- With the API key: `https://api.postqueen.ai/mcp` and the key in an `Authorization: Bearer` header, 29 tools. The user enters the key in the client's own settings, never in the conversation.
 
 Client setup: https://docs.postqueen.ai/mcp/introduction
 

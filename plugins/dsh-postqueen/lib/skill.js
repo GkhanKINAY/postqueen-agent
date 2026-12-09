@@ -22,6 +22,10 @@ Call \`mcp__postqueen__integrationList\` to get connected accounts. Each entry
 has an \`id\` (the integration ID), a \`name\`, and a \`platform\` such as \`x\`,
 \`linkedin\`, \`instagram\`, \`facebook\`, \`threads\`, \`tiktok\`, \`youtube\`,
 \`pinterest\`, \`bluesky\`, \`mastodon\`, \`discord\`, \`slack\`, \`telegram\`.
+Channels that cannot publish are listed too: \`disabled\` (switched off),
+\`refreshNeeded\` (has to be reconnected) or \`inBetweenSteps\` (its connection
+was never finished). A post to one is saved but fails at its time, so ask the
+user to fix the channel on PostQueen's Channels page first.
 If the account has customer groups, \`mcp__postqueen__groupList\` lists them and
 \`integrationList\` accepts a \`group\` filter.
 
@@ -100,6 +104,7 @@ post that was already published stays live on the network.
 
 \`mcp__postqueen__analyticsSummaryTool\`, \`analyticsPostsTool\` and
 \`analyticsPostTool\` read the numbers of published posts.
+\`mcp__postqueen__postAnalyticsTool\` reads one post's numbers per day.
 \`mcp__postqueen__integrationAnalyticsTool\` reads one channel's own numbers per
 day, such as followers and impressions, for up to 90 days.
 
