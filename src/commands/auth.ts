@@ -361,6 +361,25 @@ export async function authLogout() {
   console.log('   PostQueen still lists the CLI under Connections > Approved Apps until you revoke it there.');
 }
 
+// What helps after a refusal depends on the reason PostQueen's public API
+// gives (PublicAuthMiddleware): signing in again fixes an unknown token, but
+// not a grant only an admin can renew or a workspace without a plan
+function refusalHint(reason: string, signedIn: boolean): string {
+  switch (reason) {
+    case 'A workspace admin needs to approve this app again':
+      return 'Ask a workspace admin to approve the PostQueen CLI again. Running postqueen auth:login yourself will not help: only an admin can approve it.';
+    case 'No subscription found':
+      return 'This workspace has no active plan. A workspace admin can choose one on the Billing page in PostQueen.';
+    case 'Invalid API key':
+    case 'No API Key found':
+      return `Update your POSTQUEEN_API_KEY environment variable with the key from ${API_KEY_LOCATION}.`;
+    case 'Invalid OAuth token':
+      return 'Run: postqueen auth:login';
+    default:
+      return signedIn ? 'Run: postqueen auth:login' : 'Update your POSTQUEEN_API_KEY environment variable.';
+  }
+}
+
 export async function authStatus() {
   const envKey = process.env.POSTQUEEN_API_KEY;
   const creds = loadCredentials();
@@ -407,12 +426,13 @@ export async function authStatus() {
       const integrations = (await response.json()) as any[];
       console.log(`✅ Credentials are valid. ${integrations.length} integration(s) connected.`);
     } else if (response.status === 401 || response.status === 403) {
-      console.log('❌ Credentials are expired or invalid. Please re-authenticate.');
-      if (creds) {
-        console.log('   Run: postqueen auth:login');
-      } else {
-        console.log('   Update your POSTQUEEN_API_KEY environment variable.');
-      }
+      // PostQueen says why it refused: an unknown key or token, a workspace
+      // without a plan, or a sign-in whose approver is no longer an admin,
+      // which only an admin can approve again
+      const body = (await response.json().catch(() => null)) as { msg?: unknown } | null;
+      const reason = typeof body?.msg === 'string' ? body.msg : '';
+      console.log(`❌ PostQueen refused these credentials${reason ? `: ${reason}` : '.'}`);
+      console.log(`   ${refusalHint(reason, !!creds)}`);
       process.exit(1);
     } else {
       const error = await response.text();

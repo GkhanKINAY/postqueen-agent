@@ -7,25 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
+## [2.0.34] - 2026-12-10
 
-- `posts:create -t now` publishes right away, and needs no `-s`: the API publishes a `now` post at once, so the CLI sends the current time.
-- `media:list --type image`, `image-static` (JPEG and PNG only) or `video` lists one kind of file, as the API's `type` filter does.
-
-### Fixed
-
-- `posts:create --json` records the post as made with the CLI, as the flags do. A file that names its own `creationMethod` keeps it.
-- `SUPPORTED_FILE_TYPES.md` lists what PostQueen accepts: JPEG, PNG, GIF and WebP images up to 10 MB, MP4 and MOV videos up to 1 GB (a MOV is converted to MP4), and AVIF, BMP and TIFF into the library only. It listed audio, documents and video formats the API refuses.
-
-### Changed
-
-- The skill counts PostQueen's MCP tools as 28 with OAuth sign-in and 29 with the API key. PostQueen v3.6.189 added `postAnalyticsTool`, which reads one post's numbers per day.
-- The skill no longer says X connects only after the trial. Since PostQueen v3.6.189 the trial has the whole plan: X can be connected and posted to during it, paid from the workspace's credits.
-- The skill and the provider guides give Instagram's `post_type` as `post` or `story` (a post with one video goes out as a Reel, and `reel` is still accepted), and name `made_with_ai`, which labels stories too since v3.6.189.
-- The skill gives PostQueen's upload limits: images up to 10 MB, videos up to 1 GB.
-- The DeepSeek Harness plugin's skill and README say that `integrationList` also lists channels that cannot publish (`disabled`, `refreshNeeded`, `inBetweenSteps`), whose posts are saved but fail at their time, and they name `postAnalyticsTool`.
-
-## [2.0.34] - 2026-12-08
+2.0.34 was not published on 2026-12-08 (npm's latest is 2.0.33), so this release also carries the changes made after it.
 
 ### Added
 
@@ -34,12 +18,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `media:status <id>` says whether an uploaded video is `processing`, `ready` or `failed` (`GET /public/v1/media/:id/status`). A converted video gets a new path, and this answer carries it.
 - The skill, the README and the npm page describe the three commands.
 - `CONTRIBUTING.md`: setting up, where things live, and the steps for adding a command.
+- `posts:create -t now` publishes right away, and needs no `-s`: the API publishes a `now` post at once, so the CLI sends the current time.
+- `media:list --type image`, `image-static` (JPEG and PNG only) or `video` lists one kind of file, as the API's `type` filter does.
 
 ### Changed
 
 - The Claude Code, Cursor and Grok Build manifests name the networks as PostQueen does: Google Business Profile, DEV and Listmonk instead of Google My Business, Dev.to and ListMonk, and they say channels instead of integrations. The Claude Code marketplace gives the plugin's real version, 2.0.34, instead of 1.0.0.
 - The npm keywords say what the package is (`social-media-scheduler`, `agent-skill`, `mcp`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `openclaw` and the main networks), and the homepage of the package and the plugins is https://postqueen.ai/cli.
 - The README's star pill links to the repository, because `/stargazers` asks a signed-out visitor to sign in, and the README and npm page drop the NEW pills on Grok Bot and Muse.
+- The skill counts PostQueen's MCP tools as 28 with OAuth sign-in and 29 with the API key. PostQueen v3.6.189 added `postAnalyticsTool`, which reads one post's numbers per day.
+- The skill no longer says X connects only after the trial. Since PostQueen v3.6.189 the trial has the whole plan: X can be connected and posted to during it, paid from the workspace's credits.
+- The skill and the provider guides give Instagram's `post_type` as `post` or `story` (a post with one video goes out as a Reel, and `reel` is still accepted), and name `made_with_ai`, which labels stories too since v3.6.189.
+- The skill gives PostQueen's upload limits: images up to 10 MB, videos up to 1 GB.
+- The DeepSeek Harness plugin's skill and README say that `integrationList` also lists channels that cannot publish (`disabled`, `refreshNeeded`, `inBetweenSteps`), whose posts are saved but fail at their time, and they name `postAnalyticsTool`.
+- The skill says that `integrations:list` also returns `refreshNeeded` and `inBetweenSteps` from PostQueen v3.6.192, and that a channel with `disabled`, `refreshNeeded` or `inBetweenSteps` set cannot publish, so the agent asks the user to fix it first.
+
+### Fixed
+
+- `posts:create --json` records the post as made with the CLI, as the flags do. A file that names its own `creationMethod` keeps it.
+- `SUPPORTED_FILE_TYPES.md` lists what PostQueen accepts: JPEG, PNG, GIF and WebP images up to 10 MB, MP4 and MOV videos up to 1 GB (a MOV is converted to MP4), and AVIF, BMP and TIFF into the library only. It listed audio, documents and video formats the API refuses.
+- `auth:status` prints the reason PostQueen gives when it refuses the credentials, and the step that fits it. It said they were expired or invalid whatever the reason. "A workspace admin needs to approve this app again" (from PostQueen v3.6.192) asks for an admin, since running `auth:login` again does not help; "No subscription found" says the workspace has no active plan; "Invalid API key" and "No API Key found" ask for the key; "Invalid OAuth token" sends the user to `auth:login`.
 
 ## [2.0.33] - 2026-11-26
 

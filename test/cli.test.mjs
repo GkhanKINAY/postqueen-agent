@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdtempSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -20,6 +20,16 @@ let apiUrl
 let requests = []
 // The stand-in serves PostQueen's OAuth routes only when a test turns them on
 let oauth = null
+// The key or token that makes the stand-in refuse GET /public/v1/integrations,
+// and PostQueen's reason for it
+const refusals = {
+  'key-no-plan': 'No subscription found',
+  'key-unknown': 'Invalid API key',
+  // what PostQueen answers when the Authorization header is empty
+  'key-missing': 'No API Key found',
+  'pos_unknown': 'Invalid OAuth token',
+  'pos_approver-left': 'A workspace admin needs to approve this app again',
+}
 
 before(async () => {
   server = createServer((req, res) => {
@@ -57,6 +67,15 @@ before(async () => {
           challenge === oauth.challenge
         res.statusCode = valid ? 200 : 400
         res.end(JSON.stringify(valid ? { access_token: 'pos_test', token_type: 'bearer', id: 'org-1' } : { error: 'invalid_grant' }))
+      } else if (req.method === 'GET' && url.pathname === '/public/v1/integrations') {
+        // The refusals PostQueen's PublicAuthMiddleware answers with
+        const refusal = refusals[req.headers.authorization]
+        if (refusal) {
+          res.statusCode = 401
+          res.end(JSON.stringify({ msg: refusal }))
+          return
+        }
+        res.end(JSON.stringify([{ id: 'channel-1' }]))
       } else if (req.method === 'GET' && url.pathname === '/public/v1/posts') {
         res.end(JSON.stringify({ posts: [] }))
       } else if (req.method === 'POST' && url.pathname === '/public/v1/posts') {
@@ -389,4 +408,55 @@ test('auth:login --auth-server pointed at the API says no auth server answers', 
   assert.equal(code, 1)
   assert.match(stderr, /No auth server is answering at .* \(HTTP 404\)/)
   assert.match(stderr, /postqueen auth:login\n/)
+})
+
+// A home holding the token auth:login would have stored
+function signedInHome(accessToken) {
+  const dir = mkdtempSync(join(tmpdir(), 'postqueen-cli-test-'))
+  mkdirSync(join(dir, '.postqueen'))
+  writeFileSync(join(dir, '.postqueen', 'credentials.json'), JSON.stringify({ accessToken, apiUrl }))
+  return { HOME: dir, USERPROFILE: dir }
+}
+
+test('auth:status on a workspace without a plan says so, not that the key is wrong', async () => {
+  const { code, stdout } = await run(['auth:status'], { POSTQUEEN_API_KEY: 'key-no-plan' })
+  assert.equal(code, 1)
+  assert.match(stdout, /❌ PostQueen refused these credentials: No subscription found\n/)
+  assert.match(stdout, /This workspace has no active plan\. A workspace admin can choose one on the Billing page in PostQueen\./)
+  assert.doesNotMatch(stdout, /POSTQUEEN_API_KEY environment variable/)
+})
+
+test('auth:status on an unknown API key asks for the key', async () => {
+  const { code, stdout } = await run(['auth:status'], { POSTQUEEN_API_KEY: 'key-unknown' })
+  assert.equal(code, 1)
+  assert.match(stdout, /❌ PostQueen refused these credentials: Invalid API key\n/)
+  assert.match(stdout, /Update your POSTQUEEN_API_KEY environment variable with the key from PostQueen > Connections > API key/)
+})
+
+test('auth:status when PostQueen saw no key asks for the key', async () => {
+  const { code, stdout } = await run(['auth:status'], { POSTQUEEN_API_KEY: 'key-missing' })
+  assert.equal(code, 1)
+  assert.match(stdout, /❌ PostQueen refused these credentials: No API Key found\n/)
+  assert.match(stdout, /Update your POSTQUEEN_API_KEY environment variable with the key from/)
+})
+
+test('auth:status on an unknown sign-in token sends the user to auth:login', async () => {
+  const { code, stdout } = await run(['auth:status'], signedInHome('pos_unknown'))
+  assert.equal(code, 1)
+  assert.match(stdout, /❌ PostQueen refused these credentials: Invalid OAuth token\n/)
+  assert.match(stdout, /   Run: postqueen auth:login\n/)
+})
+
+test('auth:status on a grant whose approver is no longer an admin asks for an admin', async () => {
+  const { code, stdout } = await run(['auth:status'], signedInHome('pos_approver-left'))
+  assert.equal(code, 1)
+  assert.match(stdout, /❌ PostQueen refused these credentials: A workspace admin needs to approve this app again\n/)
+  assert.match(stdout, /Ask a workspace admin to approve the PostQueen CLI again\. Running postqueen auth:login yourself will not help/)
+  assert.doesNotMatch(stdout, /Run: postqueen auth:login/)
+})
+
+test('auth:status confirms working credentials', async () => {
+  const { code, stdout } = await run(['auth:status'])
+  assert.equal(code, 0)
+  assert.match(stdout, /✅ Credentials are valid\. 1 integration\(s\) connected\./)
 })

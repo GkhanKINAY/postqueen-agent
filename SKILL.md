@@ -160,7 +160,8 @@ postqueen integrations:list | tail -n +2 | jq -r '.[].id'
 ### Integration Discovery
 
 ```bash
-# List all connected integrations (each has id, name, identifier, disabled, customer)
+# List all connected integrations (each has id, name, identifier, disabled, customer,
+# and from PostQueen v3.6.192 refreshNeeded and inBetweenSteps)
 postqueen integrations:list
 
 # List integrations belonging to a specific group (customer)
@@ -176,6 +177,8 @@ postqueen integrations:settings <integration-id>
 postqueen integrations:trigger <integration-id> <method-name>
 postqueen integrations:trigger <integration-id> <method-name> -d '{"param":"value"}'
 ```
+
+A channel with `disabled` (switched off), `refreshNeeded` (has to be reconnected) or `inBetweenSteps` (its connection was never finished) set to `true` cannot publish: a post to it is saved but fails at its time. Ask the user to fix the channel on PostQueen's Channels page first.
 
 ### Creating Posts
 
