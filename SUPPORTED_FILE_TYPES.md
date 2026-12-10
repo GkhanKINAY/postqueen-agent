@@ -19,8 +19,9 @@ Everything else is refused, audio, documents, SVG, WebM, MKV and AVI included:
 ❌ Failed to upload file: Upload failed (400): {"message":"Unsupported file type.","error":"Bad Request","statusCode":400}
 ```
 
-A file over its limit is refused with "This image is too large. Images can be up to 10 MB." or "This video is too
-large. Videos can be up to 1 GB." Each network has its own, often smaller, limits on what it publishes.
+An image over 10 MB is refused with 400 "This image is too large. Images can be up to 10 MB." A file over 1 GB is
+stopped by the upload size limit while it is still arriving, with 413 "File too large". Each network has its own,
+often smaller, limits on what it publishes.
 
 ## Videos are prepared after the upload
 
@@ -54,5 +55,6 @@ A file uploaded before can go on a post again: `postqueen media:list --type imag
 |---|---|
 | `ENOENT: no such file or directory` | Check the file path. |
 | `Upload failed (400): ... Unsupported file type.` | Convert the file to one of the formats above. |
-| `Upload failed (400): ... too large` | Make the file smaller than the limit above. |
+| `Upload failed (400): ... This image is too large.` | Make the image smaller than 10 MB. |
+| `Upload failed (413): ... File too large` | The file is over 1 GB. Make the video smaller. |
 | `Upload failed (401)` | Sign in with `postqueen auth:login`, or set `POSTQUEEN_API_KEY`. |
