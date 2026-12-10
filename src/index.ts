@@ -35,14 +35,14 @@ yargs(hideBin(process.argv))
         })
         .option('date', {
           alias: 's',
-          describe: 'Schedule date (ISO 8601 format) - REQUIRED',
+          describe: 'Schedule date (ISO 8601 format) - REQUIRED, except with -t now',
           type: 'string',
         })
         .option('type', {
           alias: 't',
-          describe: 'Post type: "schedule" or "draft"',
+          describe: 'Post type: "schedule", "draft" or "now" (publishes right away)',
           type: 'string',
-          choices: ['schedule', 'draft'],
+          choices: ['schedule', 'draft', 'now'],
           default: 'schedule',
         })
         .option('delay', {
@@ -72,8 +72,8 @@ yargs(hideBin(process.argv))
           if (!argv.json && !argv.integrations) {
             throw new Error('--integrations is required when not using --json');
           }
-          if (!argv.json && !argv.date) {
-            throw new Error('--date is required when not using --json');
+          if (!argv.json && !argv.date && argv.type !== 'now') {
+            throw new Error('--date is required when not using --json or -t now');
           }
           return true;
         })
@@ -84,6 +84,10 @@ yargs(hideBin(process.argv))
         .example(
           '$0 posts:create -c "Draft post" -s "2024-12-31T12:00:00Z" -t draft -i "twitter-123"',
           'Create draft post'
+        )
+        .example(
+          '$0 posts:create -c "Live now" -t now -i "twitter-123"',
+          'Publish right away'
         )
         .example(
           '$0 posts:create -c "Main post" -m "$IMG1,$IMG2" -s "2024-12-31T12:00:00Z" -i "twitter-123"',
@@ -442,7 +446,13 @@ yargs(hideBin(process.argv))
           describe: 'Only files whose original name contains this text, in any case',
           type: 'string',
         })
+        .option('type', {
+          describe: 'Only one kind of file: "image", "image-static" (JPEG or PNG) or "video"',
+          type: 'string',
+          choices: ['image', 'image-static', 'video'],
+        })
         .example('$0 media:list', 'The 18 newest files')
+        .example('$0 media:list --type video', 'Only videos')
         .example('$0 media:list --search launch --page 2', 'The second page of files named like "launch"');
     },
     listMedia as any

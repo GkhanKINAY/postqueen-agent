@@ -12,7 +12,7 @@ export async function listMedia(args: any) {
   }
 
   try {
-    const result = await api.listMedia(page, args.search);
+    const result = await api.listMedia(page, args.search, args.type);
     console.log(`🖼️  Media library, page ${page}:`);
     console.log(JSON.stringify(result, null, 2));
     return result;

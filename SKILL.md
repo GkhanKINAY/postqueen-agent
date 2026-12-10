@@ -186,6 +186,9 @@ postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -i "integration-id
 # Draft post
 postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -t draft -i "integration-id"
 
+# Publish right away (no date needed)
+postqueen posts:create -c "Content" -t now -i "integration-id"
+
 # Post with media (upload each file FIRST, see Rule 2)
 IMG1=$(postqueen upload img1.jpg | tail -n +2 | jq -r '.path')
 IMG2=$(postqueen upload img2.jpg | tail -n +2 | jq -r '.path')
@@ -321,6 +324,7 @@ postqueen media:status <media-id>
 # Reuse a file uploaded before instead of uploading it again (newest first, 18 to a page)
 postqueen media:list
 postqueen media:list --search launch --page 2
+postqueen media:list --type video    # or image, or image-static (JPEG and PNG only)
 
 # Workflow: Upload, extract the path, use it in a post
 VIDEO_PATH=$(postqueen upload video.mp4 | tail -n +2 | jq -r '.path')

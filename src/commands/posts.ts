@@ -63,6 +63,11 @@ export async function createPost(args: any) {
       }
       const jsonContent = readFileSync(jsonPath, 'utf-8');
       postData = JSON.parse(jsonContent);
+      // Recorded as a CLI post, as the flags below are; a file that names its
+      // own creationMethod keeps it
+      if (postData && typeof postData === 'object' && !Array.isArray(postData)) {
+        postData.creationMethod ??= 'CLI';
+      }
     } catch (error: any) {
       console.error('❌ Failed to parse JSON file:', error.message);
       process.exit(1);
@@ -124,9 +129,11 @@ export async function createPost(args: any) {
 
     // Build the proper post structure
     postData = {
-      type: args.type || 'schedule', // 'schedule' or 'draft'
+      type: args.type || 'schedule', // 'schedule', 'draft' or 'now'
       creationMethod: 'CLI',
-      date: args.date, // Required date field
+      // Required, except for 'now', which publishes at once whatever date it
+      // carries, so it gets the current time
+      date: args.date || (args.type === 'now' ? new Date().toISOString() : undefined),
       shortLink: args.shortLink !== false,
       tags: [],
       posts: integrations.map((integrationId: string) => ({
