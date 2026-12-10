@@ -37,7 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `posts:create --json` records the post as made with the CLI, as the flags do. A file that names its own `creationMethod` keeps it.
 - `SUPPORTED_FILE_TYPES.md` lists what PostQueen accepts: JPEG, PNG, GIF and WebP images up to 10 MB, MP4 and MOV videos up to 1 GB (a MOV is converted to MP4), and AVIF, BMP and TIFF into the library only. It listed audio, documents and video formats the API refuses.
-- `auth:status` prints the reason PostQueen gives when it refuses the credentials, such as "No subscription found" or, from PostQueen v3.6.192, "A workspace admin needs to approve this app again". It said they were expired or invalid whatever the reason, and running `auth:login` again does not help when the person who approved the CLI is no longer a workspace admin.
+- `auth:status` prints the reason PostQueen gives when it refuses the credentials, and the step that fits it. It said they were expired or invalid whatever the reason. "A workspace admin needs to approve this app again" (from PostQueen v3.6.192) asks for an admin, since running `auth:login` again does not help; "No subscription found" says the workspace has no active plan; "Invalid API key" and "No API Key found" ask for the key; "Invalid OAuth token" sends the user to `auth:login`.
 
 ## [2.0.33] - 2026-11-26
 
