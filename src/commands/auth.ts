@@ -407,7 +407,12 @@ export async function authStatus() {
       const integrations = (await response.json()) as any[];
       console.log(`✅ Credentials are valid. ${integrations.length} integration(s) connected.`);
     } else if (response.status === 401 || response.status === 403) {
-      console.log('❌ Credentials are expired or invalid. Please re-authenticate.');
+      // PostQueen says why it refused: an unknown key or token, a workspace
+      // without a plan, or a sign-in whose approver is no longer an admin,
+      // which only an admin can approve again
+      const body = (await response.json().catch(() => null)) as { msg?: unknown } | null;
+      const reason = typeof body?.msg === 'string' ? body.msg : '';
+      console.log(`❌ PostQueen refused these credentials${reason ? `: ${reason}` : '.'}`);
       if (creds) {
         console.log('   Run: postqueen auth:login');
       } else {

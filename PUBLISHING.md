@@ -3,10 +3,16 @@
 ## Quick Publish (Current Name: "postqueen")
 
 ```bash
-# From apps/cli directory
-pnpm run build
-pnpm publish --access public
+# From the root of an up-to-date clone of this repository
+git pull --ff-only
+npm install
+npm test
+npm run publish:npm -- --auth-type=web   # or -- --otp=123456
 ```
+
+`npm run publish:npm` builds the CLI, swaps in the npm README (see below) and publishes. If npm
+answers `E404 Not Found - PUT https://registry.npmjs.org/postqueen`, the npm login has expired: run
+`npm login --auth-type=web` and publish again.
 
 Then users can install:
 ```bash

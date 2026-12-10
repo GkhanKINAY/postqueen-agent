@@ -57,6 +57,13 @@ before(async () => {
           challenge === oauth.challenge
         res.statusCode = valid ? 200 : 400
         res.end(JSON.stringify(valid ? { access_token: 'pos_test', token_type: 'bearer', id: 'org-1' } : { error: 'invalid_grant' }))
+      } else if (req.method === 'GET' && url.pathname === '/public/v1/integrations') {
+        if (req.headers.authorization === 'refused-key') {
+          res.statusCode = 401
+          res.end(JSON.stringify({ msg: 'No subscription found' }))
+          return
+        }
+        res.end(JSON.stringify([{ id: 'channel-1' }]))
       } else if (req.method === 'GET' && url.pathname === '/public/v1/posts') {
         res.end(JSON.stringify({ posts: [] }))
       } else if (req.method === 'POST' && url.pathname === '/public/v1/posts') {
@@ -389,4 +396,17 @@ test('auth:login --auth-server pointed at the API says no auth server answers', 
   assert.equal(code, 1)
   assert.match(stderr, /No auth server is answering at .* \(HTTP 404\)/)
   assert.match(stderr, /postqueen auth:login\n/)
+})
+
+test('auth:status says why PostQueen refused the credentials', async () => {
+  const { code, stdout } = await run(['auth:status'], { POSTQUEEN_API_KEY: 'refused-key' })
+  assert.equal(code, 1)
+  assert.match(stdout, /❌ PostQueen refused these credentials: No subscription found\n/)
+  assert.match(stdout, /Update your POSTQUEEN_API_KEY environment variable\./)
+})
+
+test('auth:status confirms working credentials', async () => {
+  const { code, stdout } = await run(['auth:status'])
+  assert.equal(code, 0)
+  assert.match(stdout, /✅ Credentials are valid\. 1 integration\(s\) connected\./)
 })
