@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdtempSync, existsSync, readFileSync } from 'node:fs'
+import { mkdtempSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -217,6 +217,53 @@ test('media:list asks for page 1 unless told otherwise, and passes --search', as
   assert.equal(result.code, 0)
   assert.equal(requests[0].query.get('page'), '2')
   assert.equal(requests[0].query.get('search'), 'launch')
+})
+
+test('media:list passes --type, and refuses a kind the API does not have', async () => {
+  let result = await run(['media:list', '--type', 'video'])
+  assert.equal(result.code, 0)
+  assert.equal(requests[0].query.get('type'), 'video')
+
+  requests = []
+  result = await run(['media:list', '--type', 'audio'])
+  assert.equal(result.code, 1)
+  assert.equal(requests.length, 0)
+})
+
+test('posts:create --json records the post as made with the CLI, unless the file says otherwise', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'postqueen-cli-json-'))
+  const file = join(dir, 'post.json')
+  const body = {
+    type: 'draft',
+    date,
+    shortLink: false,
+    tags: [],
+    posts: [{ integration: { id: 'int-1' }, value: [{ content: 'hi', image: [] }] }],
+  }
+  writeFileSync(file, JSON.stringify(body))
+  let result = await run(['posts:create', '--json', file])
+  assert.equal(result.code, 0)
+  assert.equal(JSON.parse(requests[0].body).creationMethod, 'CLI')
+
+  requests = []
+  writeFileSync(file, JSON.stringify({ ...body, creationMethod: 'API' }))
+  result = await run(['posts:create', '--json', file])
+  assert.equal(result.code, 0)
+  assert.equal(JSON.parse(requests[0].body).creationMethod, 'API')
+})
+
+test('posts:create -t now needs no date and sends the current time', async () => {
+  const before = Date.now()
+  const { code } = await run(['posts:create', '-c', 'live', '-t', 'now', '-i', 'int-1'])
+  assert.equal(code, 0)
+  const sent = JSON.parse(requests[0].body)
+  assert.equal(sent.type, 'now')
+  assert.ok(Date.parse(sent.date) >= before - 1000)
+
+  requests = []
+  const missing = await run(['posts:create', '-c', 'later', '-i', 'int-1'])
+  assert.equal(missing.code, 1)
+  assert.equal(requests.length, 0)
 })
 
 test('media:list refuses a page below 1 before calling the API', async () => {

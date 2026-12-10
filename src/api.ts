@@ -171,10 +171,13 @@ export class PostQueenAPI {
     });
   }
 
-  async listMedia(page: number, search?: string) {
+  async listMedia(page: number, search?: string, type?: string) {
     const query = new URLSearchParams({ page: String(page) });
     if (search) {
       query.set('search', search);
+    }
+    if (type) {
+      query.set('type', type);
     }
     return this.request(`/public/v1/media?${query.toString()}`, {
       method: 'GET',

@@ -75,7 +75,7 @@ No PostQueen account yet? [Start a 7-day trial, $0 due today](https://app.postqu
 
 | Command | What it does |
 | --- | --- |
-| `posts:create` | Create a post: `-c` content (repeat it for a thread or comments), `-s` date, `-i` channel IDs, `-m` media paths, `-t draft` or `schedule`, `--settings`, or `--json <file>` for a full request body |
+| `posts:create` | Create a post: `-c` content (repeat it for a thread or comments), `-s` date, `-i` channel IDs, `-m` media paths, `-t draft`, `schedule` or `now` (publishes right away, no `-s` needed), `--settings`, or `--json <file>` for a full request body |
 | `posts:list` | List posts between two dates (30 days back to 30 days ahead by default) |
 | `posts:delete <id>` | Delete a post |
 | `posts:status <id>` | Move a post between draft and scheduled |
@@ -90,7 +90,7 @@ No PostQueen account yet? [Start a 7-day trial, $0 due today](https://app.postqu
 | `analytics:platform <id>` | Channel analytics for the last 7 days, or `-d <days>` |
 | `analytics:post <id>` | Analytics for one post |
 | `upload <file>` | Upload an image or video and get its path |
-| `media:list` | List the media library, newest first, 18 files to a page: `--page`, `--search` |
+| `media:list` | List the media library, newest first, 18 files to a page: `--page`, `--search`, `--type image`, `image-static` or `video` |
 | `media:status <id>` | Check whether an uploaded video is ready to post: `processing`, `ready` or `failed` |
 | `auth:status` | Check which credentials the CLI uses and whether they work |
 | `auth:login` | Sign in through your browser and store a token. `--no-browser` prints the link instead of opening it. With `--auth-server` or `POSTQUEEN_AUTH_SERVER`, log in through a device-flow auth server you run yourself |

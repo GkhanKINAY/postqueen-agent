@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `posts:create -t now` publishes right away, and needs no `-s`: the API publishes a `now` post at once, so the CLI sends the current time.
+- `media:list --type image`, `image-static` (JPEG and PNG only) or `video` lists one kind of file, as the API's `type` filter does.
+
+### Fixed
+
+- `posts:create --json` records the post as made with the CLI, as the flags do. A file that names its own `creationMethod` keeps it.
+- `SUPPORTED_FILE_TYPES.md` lists what PostQueen accepts: JPEG, PNG, GIF and WebP images up to 10 MB, MP4 and MOV videos up to 1 GB (a MOV is converted to MP4), and AVIF, BMP and TIFF into the library only. It listed audio, documents and video formats the API refuses.
+
 ### Changed
 
 - The skill counts PostQueen's MCP tools as 28 with OAuth sign-in and 29 with the API key. PostQueen v3.6.189 added `postAnalyticsTool`, which reads one post's numbers per day.
