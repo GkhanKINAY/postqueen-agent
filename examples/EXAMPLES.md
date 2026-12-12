@@ -39,7 +39,7 @@ Every media `path`, and every value passed to `-m`, must be a path returned by `
 postqueen posts:create \
   -c "Hello World!" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 ### Post with Multiple Images
@@ -49,7 +49,7 @@ postqueen posts:create \
   -c "Check out these images!" \
   -m "img1.jpg,img2.jpg,img3.jpg" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 ### Post with Comments (Simple)
@@ -61,7 +61,7 @@ postqueen posts:create \
   -c "Second comment" \
   -c "Third comment" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 ### Scheduled Post
@@ -70,7 +70,7 @@ postqueen posts:create \
 postqueen posts:create \
   -c "Future post" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123,linkedin-456"
+  -i "bluesky-123,linkedin-456"
 ```
 
 ## Advanced JSON Examples
@@ -286,7 +286,7 @@ cat > thread.json << 'EOF'
   "shortLink": true,
   "tags": [],
   "posts": [{
-    "integration": { "id": "twitter-123" },
+    "integration": { "id": "bluesky-123" },
     "value": [
       { "content": "Tweet 1", "image": [] },
       { "content": "Tweet 2", "image": [], "delay": 2 },

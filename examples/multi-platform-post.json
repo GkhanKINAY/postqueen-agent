@@ -34,7 +34,8 @@
         }
       ],
       "settings": {
-        "__type": "EmptySettings"
+        "__type": "x",
+        "who_can_reply_post": "everyone"
       }
     },
     {

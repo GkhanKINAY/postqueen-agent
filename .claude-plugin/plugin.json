@@ -1,6 +1,6 @@
 {
   "name": "postqueen",
-  "version": "2.0.34",
+  "version": "2.0.35",
   "description": "Social media automation CLI for scheduling posts, managing channels, uploading media and reading analytics across 30+ networks, including X, LinkedIn, LinkedIn Pages, Instagram, Facebook, Threads, YouTube, TikTok, Pinterest, Bluesky, Mastodon, Google Business Profile, Discord, Slack, Telegram, Twitch, Kick, Lemmy, Farcaster, Nostr, VK, MeWe, Tumblr, Skool, Whop, Moltbook, Dribbble, DEV, Hashnode, WordPress and Listmonk",
   "author": {
     "name": "PostQueen",

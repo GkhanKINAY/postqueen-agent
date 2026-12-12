@@ -32,11 +32,14 @@ the upload returned:
 postqueen media:status <media-id>
 ```
 
-- `processing`: wait a few seconds and ask again. An MP4 can already go on a post by its path; any other video has
-  to be `ready` first.
-- `ready`: use the `path` in this answer. A converted video has a new path.
-- `failed`: `processingError` says why. A MOV that fails is removed from the library. An MP4 whose conversion failed
-  stays at the same path and is published as it was uploaded.
+While `status` is `processing`, wait a few seconds and ask again. An MP4 can already go on a post by its path; any
+other video has to be ready first. Then decide by `ready`, not by `status`:
+
+- `"ready": true`: the file can go on a post. Use the `path` in this answer: a converted video has a new path. An MP4
+  whose conversion failed also answers `"ready": true`, with `"status": "failed"` and a `warning`: it stays at the
+  same path and is published as it was uploaded.
+- `"ready": false` with an `error`: the file cannot be used, and `error` says why. A MOV that fails is removed from
+  the library. Upload another file.
 
 ## Upload and use in a post
 

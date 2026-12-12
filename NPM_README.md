@@ -25,7 +25,7 @@ Posts you create with the CLI land on the same calendar you see in the PostQueen
 
 ## What it does
 
-- Creates, lists, deletes and reschedules posts on the channels connected to your PostQueen workspace.
+- Creates, lists and deletes posts on the channels connected to your PostQueen workspace, moves them between draft and scheduled, and changes the settings and media of posts that have not gone out.
 - Uploads images and videos and returns the path to use in a post.
 - Reads channel analytics and post analytics.
 - Shows each channel's settings schema and runs its helper tools, such as Lemmy community search or Pinterest boards.
@@ -56,7 +56,7 @@ No PostQueen account yet? [Start a 7-day trial, $0 due today](https://app.postqu
 | `posts:delete <id>` | Delete a post |
 | `posts:status <id>` | Move a post between draft and scheduled |
 | `posts:settings <id>` | Change the settings of a post that has not been published |
-| `posts:attachments <id>` | Replace the media of a post that has not been published: `-m` with the full new list of paths, or `--clear` to remove them all |
+| `posts:attachments <id>` | Replace the media of a post that has not been published: `-m` with the full new list of paths, or `--clear` to remove them all. Only the paths are sent, so a cover or alt text the files had is dropped |
 | `posts:missing <id>` | List recent content on the network for a post that has no release ID |
 | `posts:connect <id>` | Connect a post to that content with `--release-id` |
 | `integrations:list` | List the connected channels |
@@ -67,12 +67,12 @@ No PostQueen account yet? [Start a 7-day trial, $0 due today](https://app.postqu
 | `analytics:post <id>` | Analytics for one post |
 | `upload <file>` | Upload an image or video and get its path |
 | `media:list` | List the media library, newest first, 18 files to a page: `--page`, `--search`, `--type image`, `image-static` or `video` |
-| `media:status <id>` | Check whether an uploaded video is ready to post: `processing`, `ready` or `failed` |
+| `media:status <id>` | Check whether an uploaded video can go on a post. Decide by `ready`, not by `status`: an MP4 whose conversion failed answers `failed` with `ready: true` and posts as uploaded |
 | `auth:status` | Check which credentials the CLI uses and whether they work |
 | `auth:login` | Sign in through your browser and store a token. `--no-browser` prints the link instead of opening it. With `--auth-server` or `POSTQUEEN_AUTH_SERVER`, log in through a device-flow auth server you run yourself |
 | `auth:logout` | Remove the credentials `auth:login` stored |
 
-Media goes in two steps: `upload` returns a `path`, and that path goes into `posts:create -m`. A video comes back `processing`: run `media:status <id>` until it is `ready`, and use the path that answer gives. `media:list` finds a file you uploaded before. The [command reference](https://docs.postqueen.ai/cli/command-reference) has every flag.
+Media goes in two steps: `upload` returns a `path`, and that path goes into `posts:create -m`. A video comes back `processing`: run `media:status <id>` until `ready` is `true`, and use the path that answer gives. `ready: false` with an `error` means the file cannot be used. `media:list` finds a file you uploaded before. The [command reference](https://docs.postqueen.ai/cli/command-reference) has every flag.
 
 ### Output
 

@@ -252,6 +252,8 @@ postqueen posts:settings <post-id> --settings '{"type":"unlisted"}'             
 # Replace the media of a post that has not been published (main post only; content, settings and date stay).
 # -m is the FULL new list: anything you leave out is removed. Every new file goes through postqueen upload first (Rule 2),
 # or comes from media:list. --clear removes every attachment; an empty -m is refused.
+# The post's current files are in its "image" field from posts:list (a JSON string). Only the paths are sent,
+# so a video cover or alt text those files had is dropped: if they have "thumbnail" or "alt", tell the user first.
 postqueen posts:attachments <post-id> -m "$IMG1,$IMG2"
 postqueen posts:attachments <post-id> --clear
 ```
@@ -320,8 +322,10 @@ postqueen upload image.jpg
 # Images can be up to 10 MB and videos up to 1 GB; a larger file is refused ("This image is too large. Images can be up to 10 MB.").
 
 # A video comes back with "status": "processing" while PostQueen prepares it (seconds to minutes).
-# Ask again until it is "ready", then post the path from THAT answer: a converted file has a new path.
-# "failed" carries processingError: upload another file.
+# Ask again while it is "processing", then decide by "ready" (from PostQueen v3.6.195), not by "status":
+# "ready": true means it can go on a post: use the path from THAT answer, since a converted file has a new path.
+#   An MP4 whose conversion failed answers "status": "failed" with "ready": true and a "warning": it posts as uploaded.
+# "ready": false with an "error" means the file cannot be used: upload another file.
 postqueen media:status <media-id>
 
 # Reuse a file uploaded before instead of uploading it again (newest first, 18 to a page)
@@ -812,7 +816,7 @@ Client setup: https://docs.postqueen.ai/mcp/introduction
 3. **Settings schema mismatch** - Check `integrations:settings` for required fields
 4. **Media MUST be uploaded to PostQueen first** - ⚠️ **CRITICAL (Rule 2):** Every value passed to `-m` or to an `image` field in JSON mode must be a `.path` returned by `postqueen upload`. Raw local filenames (`image.jpg`) and external URLs (`https://...`) will be rejected. No exceptions: even a "quick test post" needs the upload step.
 5. **JSON escaping in shell** - Use single quotes for JSON: `--settings '{...}'`
-6. **Date format** - Must be ISO 8601: `"2026-12-31T12:00:00Z"` and is REQUIRED
+6. **Date format** - Must be ISO 8601: `"2026-12-31T12:00:00Z"` and is REQUIRED, except with `-t now`
 7. **Tool not found** - Only the tools in `integrations:settings` exist; any other name fails with `Tool not found`
 8. **Character limits** - Each platform has different limits, check `maxLength` in settings
 9. **Required settings** - Some platforms require specific settings: X `who_can_reply_post`, Lemmy `subreddit` (a list of communities, each with `id`, `subreddit` and `title`), YouTube `title` and `type`, TikTok (see its example), Instagram `post_type`, Pinterest `board`, Discord and Slack `channel`
@@ -836,7 +840,7 @@ postqueen integrations:groups                         # List groups (customers)
 postqueen integrations:settings <id>                  # Get settings schema, rules and tools
 postqueen integrations:trigger <id> <method> -d '{}'  # Fetch dynamic data
 
-# Posting (date is REQUIRED)
+# Posting (date is REQUIRED, except with -t now)
 postqueen posts:create -c "text" -s "2026-12-31T12:00:00Z" -i "id"                  # Simple
 postqueen posts:create -c "text" -s "2026-12-31T12:00:00Z" -t draft -i "id"        # Draft
 postqueen posts:create -c "text" -m "$(postqueen upload img.jpg | tail -n +2 | jq -r '.path')" -s "2026-12-31T12:00:00Z" -i "id"  # With media (upload first, Rule 2)

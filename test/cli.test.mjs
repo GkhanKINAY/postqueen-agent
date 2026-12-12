@@ -86,7 +86,17 @@ before(async () => {
       } else if (req.method === 'GET' && url.pathname === '/public/v1/media') {
         res.end(JSON.stringify({ pages: 3, results: [{ id: 'media-1', name: 'a.png', originalName: 'launch.png', path: 'https://uploads.example/a.png' }] }))
       } else if (req.method === 'GET' && url.pathname === '/public/v1/media/media-1/status') {
-        res.end(JSON.stringify({ id: 'media-1', status: 'ready', path: 'https://uploads.example/a.mp4', processingError: null }))
+        res.end(JSON.stringify({ id: 'media-1', status: 'ready', path: 'https://uploads.example/a.mp4', processingError: null, ready: true }))
+      } else if (req.method === 'GET' && url.pathname === '/public/v1/media/media-2/status') {
+        // An mp4 whose conversion failed, as getPublicMediaStatus answers it
+        res.end(JSON.stringify({
+          id: 'media-2',
+          status: 'failed',
+          path: 'https://uploads.example/b.mp4',
+          processingError: 'ffmpeg exited with code 1',
+          ready: true,
+          warning: 'Converting it for the platforms failed, the original file was kept and will be used for publishing',
+        }))
       } else {
         // Like PostQueen's API, which has no /device/* routes
         res.statusCode = 404
@@ -298,6 +308,26 @@ test('media:status reads the status of one upload', async () => {
   assert.equal(requests[0].method, 'GET')
   assert.equal(requests[0].path, '/public/v1/media/media-1/status')
   assert.equal(JSON.parse(stdout.split('\n').slice(1).join('\n')).status, 'ready')
+})
+
+test('media:status prints a failed conversion that can still be posted as the API answers it', async () => {
+  const { code, stdout } = await run(['media:status', 'media-2'])
+  assert.equal(code, 0)
+  assert.match(stdout, /^🎞️  Media media-2:\n/)
+  const answer = JSON.parse(stdout.split('\n').slice(1).join('\n'))
+  assert.equal(answer.status, 'failed')
+  assert.equal(answer.ready, true)
+  assert.match(answer.warning, /original file was kept/)
+})
+
+test('the help decides media:status by ready, and posts:attachments says it drops covers and alt text', async () => {
+  const status = await run(['media:status', '--help'])
+  assert.equal(status.code, 0)
+  assert.match(status.stdout, /once "ready" is true/)
+  const attachments = await run(['posts:attachments', '--help'])
+  assert.equal(attachments.code, 0)
+  assert.match(attachments.stdout.replace(/\s+/g, ' '), /a cover or alt text the post's files had is dropped/)
+  assert.equal(requests.length, 0)
 })
 
 // Runs auth:login in its own empty home, answers the consent page the way the

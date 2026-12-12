@@ -78,32 +78,32 @@ yargs(hideBin(process.argv))
           return true;
         })
         .example(
-          '$0 posts:create -c "Hello World!" -s "2024-12-31T12:00:00Z" -i "twitter-123"',
+          '$0 posts:create -c "Hello World!" -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
           'Simple scheduled post'
         )
         .example(
-          '$0 posts:create -c "Draft post" -s "2024-12-31T12:00:00Z" -t draft -i "twitter-123"',
+          '$0 posts:create -c "Draft post" -s "2024-12-31T12:00:00Z" -t draft -i "bluesky-123"',
           'Create draft post'
         )
         .example(
-          '$0 posts:create -c "Live now" -t now -i "twitter-123"',
+          '$0 posts:create -c "Live now" -t now -i "bluesky-123"',
           'Publish right away'
         )
         .example(
-          '$0 posts:create -c "Main post" -m "$IMG1,$IMG2" -s "2024-12-31T12:00:00Z" -i "twitter-123"',
+          '$0 posts:create -c "Main post" -m "$IMG1,$IMG2" -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
           'Post with two images (each a path returned by postqueen upload)'
         )
         .example(
-          '$0 posts:create -c "Main post" -m "$IMG1" -c "First comment" -m "$IMG2" -c "Second comment" -m "$IMG3,$IMG4" -s "2024-12-31T12:00:00Z" -i "twitter-123"',
+          '$0 posts:create -c "Main post" -m "$IMG1" -c "First comment" -m "$IMG2" -c "Second comment" -m "$IMG3,$IMG4" -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
           'Post with comments, each having their own uploaded media'
         )
         .example(
-          '$0 posts:create -c "Main" -c "Comment with semicolon; see?" -c "Another!" -s "2024-12-31T12:00:00Z" -i "twitter-123"',
+          '$0 posts:create -c "Main" -c "Comment with semicolon; see?" -c "Another!" -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
           'Comments can contain semicolons'
         )
         .example(
-          '$0 posts:create -c "Thread 1/3" -c "Thread 2/3" -c "Thread 3/3" -d 5 -s "2024-12-31T12:00:00Z" -i "twitter-123"',
-          'Twitter thread with 5 minute delay'
+          '$0 posts:create -c "Thread 1/3" -c "Thread 2/3" -c "Thread 3/3" -d 5 -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
+          'Bluesky thread with 5 minute delay'
         )
         .example(
           '$0 posts:create --json ./post.json',
@@ -245,7 +245,7 @@ yargs(hideBin(process.argv))
         })
         .option('media', {
           alias: 'm',
-          describe: 'Comma-separated media paths, from postqueen upload or media:list: the full new list, in order',
+          describe: 'Comma-separated media paths, from postqueen upload or media:list: the full new list, in order. Only the paths are sent, so a cover or alt text the post\'s files had is dropped',
           type: 'string',
         })
         .option('clear', {
@@ -443,7 +443,7 @@ yargs(hideBin(process.argv))
           default: 1,
         })
         .option('search', {
-          describe: 'Only files whose original name contains this text, in any case',
+          describe: 'Only files whose original name contains this text, in any case. A file from postqueen upload has no original name, so its stored name (the end of its path) is searched instead',
           type: 'string',
         })
         .option('type', {
@@ -466,7 +466,7 @@ yargs(hideBin(process.argv))
           describe: 'Media ID, from postqueen upload',
           type: 'string',
         })
-        .example('$0 media:status media-123', 'processing, ready (post it with the path from this answer) or failed');
+        .example('$0 media:status media-123', 'Post the file once "ready" is true, with the path from this answer. "ready": false with an "error" means it cannot be used');
     },
     getMediaStatus as any
   )

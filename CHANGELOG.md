@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.35] - 2026-12-12
+
+### Fixed
+
+- `media:status`: the help, the skill, the README, the npm page and `SUPPORTED_FILE_TYPES.md` decide by `ready`, not by `status`. Since PostQueen v3.6.195 the API answers an MP4 whose conversion failed with `status: "failed"`, `ready: true` and a `warning`, and that file is published as uploaded, while the skill told the agent to upload another file. A file that cannot be used answers `ready: false` with an `error`.
+- `posts:attachments` says what it cannot keep. It sends only each file's path, so a video cover or alt text the post's files had is dropped, even for a file that stays. No public route reads one post's current media, so the CLI cannot carry them over. The `--media` help, the skill, the README and the npm page say so, and the skill tells the agent to read the post's `image` from `posts:list` and tell the user before it replaces files that have a cover or alt text.
+- The `posts:create --help` examples that pass no `--settings` use a Bluesky channel ID instead of an X one, because X refuses a post without `who_can_reply_post`, drafts included. The X example with reply settings stays.
+- `media:list --search` says that a file from `postqueen upload` has no original name, so the search reads its stored name, the end of its path.
+- The skill says the date is required except with `-t now`.
+- The README and npm page no longer say the CLI reschedules posts. It moves them between draft and scheduled, and a post's time is changed in the app.
+- In `examples/`, `thread-post.json` and `multi-platform-post.json` give X its required `who_can_reply_post`, and `youtube-video.json` posts a video with the picture as its `thumbnail`, since YouTube takes one video and nothing else. The command-line guide, `EXAMPLES.md`, `QUICK_START.md`, `HOW_TO_RUN.md` and `SUMMARY.md` use a Bluesky channel ID where they pass no settings, give every `posts:create` a date, list `-t now`, give an item with no media `-m ""` instead of sending the reader to `--json`, and upload the files of the full example instead of passing links to another site.
+
 ## [2.0.34] - 2026-12-10
 
 2.0.34 was not published on 2026-12-08 (npm's latest is 2.0.33), so this release also carries the changes made after it.

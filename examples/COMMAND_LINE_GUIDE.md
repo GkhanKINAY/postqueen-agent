@@ -15,7 +15,7 @@ postqueen posts:create \
   -i "integration-id"
 ```
 
-Every post needs a date (`-s`, ISO 8601) and at least one integration ID (`-i`). Every value passed to `-m` must be a path returned by `postqueen upload`, such as `$(postqueen upload photo1.jpg | tail -n +2 | jq -r '.path')`. The file names below stand for those paths.
+Every post needs a date (`-s`, ISO 8601), unless `-t now` publishes it at once, and at least one channel ID (`-i`). Every value passed to `-m` must be a path returned by `postqueen upload`, such as `$(postqueen upload photo1.jpg | tail -n +2 | jq -r '.path')`. The file names below stand for those paths.
 
 ### How It Works
 
@@ -33,7 +33,7 @@ Every post needs a date (`-s`, ISO 8601) and at least one integration ID (`-i`).
 postqueen posts:create \
   -c "Hello World!" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 ### 2. Post with Multiple Images
@@ -43,7 +43,7 @@ postqueen posts:create \
   -c "Check out these photos!" \
   -m "photo1.jpg,photo2.jpg,photo3.jpg" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 **Result:**
@@ -60,7 +60,7 @@ postqueen posts:create \
   -c "Second comment 🎨" \
   -m "comment2-img1.jpg,comment2-img2.jpg" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 **Result:**
@@ -78,12 +78,12 @@ postqueen posts:create \
   -c "First comment; with a semicolon!" \
   -c "Second comment; with multiple; semicolons; works fine!" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 **No escaping needed!** Each `-c` is a separate argument, so special characters work perfectly.
 
-### 5. Twitter Thread
+### 5. Thread
 
 ```bash
 postqueen posts:create \
@@ -99,10 +99,10 @@ postqueen posts:create \
   -m "thread5.jpg" \
   -d 2 \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
-**Result:** 5-part thread with 2-minute delays between tweets
+**Result:** 5-part thread with 2-minute delays between posts
 
 ### 6. Mix: Some with Media, Some Without
 
@@ -114,7 +114,7 @@ postqueen posts:create \
   -c "Location: Santa Monica Beach" \
   -c "Camera: iPhone 15 Pro" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 **Result:**
@@ -129,7 +129,7 @@ postqueen posts:create \
   -m "announcement.jpg" \
   -c "More details coming soon..." \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123,linkedin-456,facebook-789"
+  -i "bluesky-123,linkedin-456,facebook-789"
 ```
 
 **Result:** Same post + comment posted to all 3 platforms
@@ -144,7 +144,7 @@ postqueen posts:create \
   -m "discount-banner.jpg" \
   -c "Limited to first 100 customers!" \
   -s "2024-12-25T09:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 **Result:** Scheduled main post with 2 follow-up comments
@@ -164,7 +164,7 @@ postqueen posts:create \
   -c "That's it! You're all set 🎉" \
   -d 3 \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 ## Options Reference
@@ -174,8 +174,8 @@ postqueen posts:create \
 | `--content` | `-c` | Post/comment content | ✅ Yes |
 | `--media` | `-m` | Comma-separated media paths from `postqueen upload` | ✅ Yes |
 | `--integrations` | `-i` | Comma-separated integration IDs (required) | ❌ No |
-| `--date` | `-s` | ISO 8601 date (required) | ❌ No |
-| `--type` | `-t` | `schedule` (default) or `draft` | ❌ No |
+| `--date` | `-s` | ISO 8601 date (required, except with `-t now`) | ❌ No |
+| `--type` | `-t` | `schedule` (default), `draft` or `now` (publishes at once, no `-s` needed) | ❌ No |
 | `--delay` | `-d` | Delay between comments (minutes) | ❌ No |
 | `--settings` | - | Platform settings as a JSON string | ❌ No |
 | `--shortLink` | - | Use URL shortener (default: true; `--no-shortLink` turns it off) | ❌ No |
@@ -192,7 +192,7 @@ postqueen posts:create \
   -c "Second content" -m "second-media.jpg" \
   -c "Third content"  -m "third-media.jpg" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 **Pairing logic:**
@@ -213,7 +213,7 @@ postqueen posts:create \
   -c "Comment 2" \
   -d 10 \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 **Default:** 0 (no delay)
@@ -246,7 +246,7 @@ postqueen posts:create \
   -c "Tweet 3/3" \
   -m "img3.jpg" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 ### Escape Special Characters
@@ -258,13 +258,13 @@ In bash, you may need to escape some characters:
 postqueen posts:create \
   -c 'Message with $variables and "quotes"' \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 
 # Or use backslashes
 postqueen posts:create \
   -c "Message with \$variables and \"quotes\"" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 ```
 
 ## Error Handling
@@ -281,7 +281,7 @@ postqueen posts:create -c "Post" -m "img.jpg"
 ### No Content
 
 ```bash
-postqueen posts:create -i "twitter-123"
+postqueen posts:create -i "bluesky-123"
 # ❌ Either --content or --json is required. Run "postqueen posts:create --help" for usage.
 ```
 
@@ -297,7 +297,7 @@ postqueen posts:create \
   -c "Post 2" \
   -c "Post 3" -m "img3.jpg" \
   -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -i "bluesky-123"
 
 # Result:
 # - Post 1 with img1.jpg
@@ -305,7 +305,16 @@ postqueen posts:create \
 # - Post 3 with no media
 ```
 
-To give a later comment media while an earlier one has none, use `--json`.
+To give a later comment media while an earlier one has none, give the earlier one `-m ""`:
+
+```bash
+postqueen posts:create \
+  -c "Post 1" -m "img1.jpg" \
+  -c "Post 2" -m "" \
+  -c "Post 3" -m "img3.jpg" \
+  -s "2024-12-31T12:00:00Z" \
+  -i "bluesky-123"
+```
 
 ### Content That Starts with "-"
 
@@ -318,17 +327,24 @@ To give a later comment media while an earlier one has none, use `--json`.
 
 export POSTQUEEN_API_KEY=your_key
 
+# Upload every file first: a post takes only paths from postqueen upload
+upload() { postqueen upload "$1" | tail -n +2 | jq -r '.path'; }
+HERO=$(upload hero.jpg)
+FEATURES=$(upload features.jpg)
+DETAIL=$(upload features-detail.jpg)
+PRICING=$(upload pricing.jpg)
+
 postqueen posts:create \
   -c "🚀 Launching ProductX today!" \
-  -m "https://cdn.example.com/hero.jpg,https://cdn.example.com/features.jpg" \
+  -m "$HERO,$FEATURES" \
   -c $'🎯 Key Features:\n• AI-powered\n• Cloud-native\n• Open source' \
-  -m "https://cdn.example.com/features-detail.jpg" \
+  -m "$DETAIL" \
   -c "💰 Special launch pricing: 50% off for early adopters!" \
-  -m "https://cdn.example.com/pricing.jpg" \
+  -m "$PRICING" \
   -c "🔗 Get started: https://example.com/productx" \
   -s "2024-12-25T09:00:00Z" \
   -d 60 \
-  -i "twitter-123,linkedin-456,facebook-789"
+  -i "bluesky-123,linkedin-456,facebook-789"
 
 echo "✅ Product launch scheduled!"
 ```
