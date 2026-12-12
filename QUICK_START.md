@@ -90,14 +90,14 @@ postqueen auth:status
 
 ### Create a Post
 
-Every post needs a date (`-s`, ISO 8601) and at least one integration ID (`-i`). Media go through `postqueen upload` first, and `-m` takes the `path` it returns.
+Every post needs a date (`-s`, ISO 8601), unless `-t now` publishes it at once, and at least one channel ID (`-i`). Media go through `postqueen upload` first, and `-m` takes the `path` it returns.
 
 ```bash
 # Simple post
-postqueen posts:create -c "Hello World!" -s "2024-12-31T12:00:00Z" -i "twitter-123"
+postqueen posts:create -c "Hello World!" -s "2027-06-01T12:00:00Z" -i "bluesky-123"
 
 # Draft instead of scheduled
-postqueen posts:create -c "Hello World!" -s "2024-12-31T12:00:00Z" -t draft -i "twitter-123"
+postqueen posts:create -c "Hello World!" -s "2027-06-01T12:00:00Z" -t draft -i "bluesky-123"
 
 # Post with multiple images
 IMG1=$(postqueen upload img1.jpg | tail -n +2 | jq -r '.path')
@@ -105,8 +105,8 @@ IMG2=$(postqueen upload img2.jpg | tail -n +2 | jq -r '.path')
 postqueen posts:create \
   -c "Check these out!" \
   -m "$IMG1,$IMG2" \
-  -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -s "2027-06-01T12:00:00Z" \
+  -i "bluesky-123"
 
 # Post with comments (each can have different media!)
 MAIN=$(postqueen upload main.jpg | tail -n +2 | jq -r '.path')
@@ -116,8 +116,8 @@ postqueen posts:create \
   -c "Main post" -m "$MAIN" \
   -c "First comment" -m "$C1" \
   -c "Second comment" -m "$C2" \
-  -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -s "2027-06-01T12:00:00Z" \
+  -i "bluesky-123"
 ```
 
 ### List Posts
@@ -127,7 +127,7 @@ postqueen posts:create \
 postqueen posts:list
 
 # For a date range
-postqueen posts:list --startDate "2024-01-01T00:00:00Z" --endDate "2024-12-31T23:59:59Z"
+postqueen posts:list --startDate "2027-06-01T00:00:00Z" --endDate "2027-06-30T23:59:59Z"
 
 # For one customer
 postqueen posts:list --customer "customer-id"
@@ -163,7 +163,7 @@ postqueen integrations:list
 After a status line, the output shows integration IDs like:
 ```json
 [
-  { "id": "twitter-123", "name": "@myhandle", "identifier": "x" },
+  { "id": "bluesky-123", "name": "myhandle.bsky.social", "identifier": "bluesky" },
   { "id": "linkedin-456", "name": "My Name", "identifier": "linkedin" }
 ]
 ```
@@ -174,21 +174,21 @@ After a status line, the output shows integration IDs like:
 # Use the integration IDs from step 1
 postqueen posts:create \
   -c "Posting to multiple platforms!" \
-  -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123,linkedin-456,facebook-789"
+  -s "2027-06-01T12:00:00Z" \
+  -i "bluesky-123,linkedin-456,facebook-789"
 ```
 
 ### 3. Schedule Multiple Posts
 
 ```bash
 # Morning post
-postqueen posts:create -c "Good morning!" -s "2024-01-15T09:00:00Z" -i "twitter-123"
+postqueen posts:create -c "Good morning!" -s "2027-06-01T09:00:00Z" -i "bluesky-123"
 
 # Afternoon post
-postqueen posts:create -c "Lunch time update!" -s "2024-01-15T12:00:00Z" -i "twitter-123"
+postqueen posts:create -c "Lunch time update!" -s "2027-06-01T12:00:00Z" -i "bluesky-123"
 
 # Evening post
-postqueen posts:create -c "Good night!" -s "2024-01-15T20:00:00Z" -i "twitter-123"
+postqueen posts:create -c "Good night!" -s "2027-06-01T20:00:00Z" -i "bluesky-123"
 ```
 
 ### 4. Upload and Post Image
@@ -198,7 +198,7 @@ postqueen posts:create -c "Good night!" -s "2024-01-15T20:00:00Z" -i "twitter-12
 IMAGE=$(postqueen upload ./my-image.png | tail -n +2 | jq -r '.path')
 
 # Then create the post with it
-postqueen posts:create -c "Check out this image!" -m "$IMAGE" -s "2024-12-31T12:00:00Z" -i "twitter-123"
+postqueen posts:create -c "Check out this image!" -m "$IMAGE" -s "2027-06-01T12:00:00Z" -i "bluesky-123"
 ```
 
 ## Tips & Tricks
@@ -224,8 +224,8 @@ postqueen integrations:list | tail -n +2 | jq '.[].identifier'
 for hour in 09 12 15 18; do
   postqueen posts:create \
     -c "Automated post at ${hour}:00" \
-    -s "2024-01-15T${hour}:00:00Z" \
-    -i "twitter-123"
+    -s "2027-06-01T${hour}:00:00Z" \
+    -i "bluesky-123"
   echo "Created post for ${hour}:00"
 done
 ```

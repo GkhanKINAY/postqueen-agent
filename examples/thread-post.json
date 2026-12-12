@@ -1,6 +1,6 @@
 {
   "type": "now",
-  "date": "2024-01-15T12:00:00Z",
+  "date": "2027-06-01T12:00:00Z",
   "shortLink": true,
   "tags": [],
   "posts": [
@@ -60,7 +60,8 @@
         }
       ],
       "settings": {
-        "__type": "EmptySettings"
+        "__type": "x",
+        "who_can_reply_post": "everyone"
       }
     }
   ]

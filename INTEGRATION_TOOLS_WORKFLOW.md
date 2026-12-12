@@ -93,7 +93,7 @@ The `name` goes into the setting's `subreddit` field, and the `id` into its `id`
 ```bash
 postqueen posts:create \
   -c "Check out my project!" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "subreddit": [{
       "value": {
@@ -132,7 +132,7 @@ PIN=$(postqueen upload pin.jpg | tail -n +2 | jq -r '.path')
 
 postqueen posts:create \
   -c "Pin description" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -m "$PIN" \
   --settings '{"board":"<board id>","title":"My Pin"}' \
   -i "pinterest-123"
@@ -153,7 +153,7 @@ Both Discord and Slack return `[{ "id": "...", "name": "..." }]` under `output`.
 ```bash
 postqueen posts:create \
   -c "Release notes are out" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{"channel":"<channel id>"}' \
   -i "discord-123"
 ```
@@ -235,7 +235,7 @@ postqueen integrations:trigger "$INTEGRATION_ID" <methodName> -d '{"<key>":"<val
 # 3. Create post with complete settings
 postqueen posts:create \
   -c "Your content" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '<settings JSON built from the tool output>' \
   -i "$INTEGRATION_ID"
 ```
@@ -294,7 +294,7 @@ SETTINGS=$(jq -cn \
 
 postqueen posts:create \
   -c "My post content" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings "$SETTINGS" \
   -i "$INTEGRATION_ID"
 

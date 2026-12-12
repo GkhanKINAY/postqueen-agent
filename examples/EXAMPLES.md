@@ -38,8 +38,8 @@ Every media `path`, and every value passed to `-m`, must be a path returned by `
 ```bash
 postqueen posts:create \
   -c "Hello World!" \
-  -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -s "2027-06-01T12:00:00Z" \
+  -i "bluesky-123"
 ```
 
 ### Post with Multiple Images
@@ -48,8 +48,8 @@ postqueen posts:create \
 postqueen posts:create \
   -c "Check out these images!" \
   -m "img1.jpg,img2.jpg,img3.jpg" \
-  -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -s "2027-06-01T12:00:00Z" \
+  -i "bluesky-123"
 ```
 
 ### Post with Comments (Simple)
@@ -60,8 +60,8 @@ postqueen posts:create \
   -c "First comment" \
   -c "Second comment" \
   -c "Third comment" \
-  -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123"
+  -s "2027-06-01T12:00:00Z" \
+  -i "bluesky-123"
 ```
 
 ### Scheduled Post
@@ -69,8 +69,8 @@ postqueen posts:create \
 ```bash
 postqueen posts:create \
   -c "Future post" \
-  -s "2024-12-31T12:00:00Z" \
-  -i "twitter-123,linkedin-456"
+  -s "2027-06-01T12:00:00Z" \
+  -i "bluesky-123,linkedin-456"
 ```
 
 ## Advanced JSON Examples
@@ -121,7 +121,7 @@ This creates a 5-part Twitter thread, with each tweet having its own image and a
 ```json
 {
   "type": "now",                    // "now", "schedule" or "draft"
-  "date": "2024-01-15T12:00:00Z",  // When to post (ISO 8601)
+  "date": "2027-06-01T12:00:00Z",  // When to post (ISO 8601)
   "shortLink": true,                // Enable URL shortening
   "tags": [],                       // Array of tags
   "posts": [...]                    // Array of posts
@@ -160,7 +160,7 @@ Create a coordinated multi-platform launch:
 ```json
 {
   "type": "schedule",
-  "date": "2024-03-15T09:00:00Z",
+  "date": "2027-06-01T09:00:00Z",
   "posts": [
     {
       "integration": { "id": "twitter-id" },
@@ -187,7 +187,7 @@ Create an educational thread:
 ```json
 {
   "type": "now",
-  "date": "2024-03-15T09:00:00Z",
+  "date": "2027-06-01T09:00:00Z",
   "posts": [
     {
       "integration": { "id": "twitter-id" },
@@ -210,7 +210,7 @@ Live event updates with media:
 ```json
 {
   "type": "now",
-  "date": "2024-03-15T09:00:00Z",
+  "date": "2027-06-01T09:00:00Z",
   "posts": [
     {
       "integration": { "id": "twitter-id" },
@@ -282,11 +282,11 @@ done
 cat > thread.json << 'EOF'
 {
   "type": "now",
-  "date": "2024-12-31T12:00:00Z",
+  "date": "2027-06-01T12:00:00Z",
   "shortLink": true,
   "tags": [],
   "posts": [{
-    "integration": { "id": "twitter-123" },
+    "integration": { "id": "bluesky-123" },
     "value": [
       { "content": "Tweet 1", "image": [] },
       { "content": "Tweet 2", "image": [], "delay": 2 },

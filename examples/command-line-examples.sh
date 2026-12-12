@@ -19,7 +19,7 @@ echo ""
 # Example 1: Simple post
 echo "📝 Example 1: Simple post"
 echo "Command:"
-echo 'postqueen posts:create -c "Hello World!" -s "2024-12-31T12:00:00Z" -i "twitter-123"'
+echo 'postqueen posts:create -c "Hello World!" -s "2027-06-01T12:00:00Z" -i "bluesky-123"'
 echo ""
 
 # Example 2: Post with multiple images
@@ -28,8 +28,8 @@ echo "Command:"
 echo 'postqueen posts:create \'
 echo '  -c "Check out these amazing photos!" \'
 echo '  -m "photo1.jpg,photo2.jpg,photo3.jpg" \'
-echo '  -s "2024-12-31T12:00:00Z" \'
-echo '  -i "twitter-123"'
+echo '  -s "2027-06-01T12:00:00Z" \'
+echo '  -i "bluesky-123"'
 echo ""
 
 # Example 3: Post with comments, each having their own media
@@ -42,8 +42,8 @@ echo '  -c "First comment with its own image 📸" \'
 echo '  -m "comment1-image.jpg" \'
 echo '  -c "Second comment with different images 🎨" \'
 echo '  -m "comment2-image1.jpg,comment2-image2.jpg" \'
-echo '  -s "2024-12-31T12:00:00Z" \'
-echo '  -i "twitter-123"'
+echo '  -s "2027-06-01T12:00:00Z" \'
+echo '  -i "bluesky-123"'
 echo ""
 
 # Example 4: Comments with semicolons (no escaping needed!)
@@ -53,12 +53,12 @@ echo 'postqueen posts:create \'
 echo '  -c "Main post" \'
 echo '  -c "First comment; notice the semicolon!" \'
 echo '  -c "Second comment; with multiple; semicolons; works fine!" \'
-echo '  -s "2024-12-31T12:00:00Z" \'
-echo '  -i "twitter-123"'
+echo '  -s "2027-06-01T12:00:00Z" \'
+echo '  -i "bluesky-123"'
 echo ""
 
-# Example 5: Twitter thread with custom delay
-echo "🧵 Example 5: Twitter thread with 2-minute delays"
+# Example 5: Thread with custom delay
+echo "🧵 Example 5: Thread with 2-minute delays"
 echo "Command:"
 echo 'postqueen posts:create \'
 echo '  -c "🧵 How to use PostQueen CLI (1/5)" \'
@@ -72,8 +72,8 @@ echo '  -m "step3-screenshot.jpg" \'
 echo '  -c "You'\''re all set! 🎉 (5/5)" \'
 echo '  -m "done.jpg" \'
 echo '  -d 2 \'
-echo '  -s "2024-12-31T12:00:00Z" \'
-echo '  -i "twitter-123"'
+echo '  -s "2027-06-01T12:00:00Z" \'
+echo '  -i "bluesky-123"'
 echo ""
 
 # Example 6: Scheduled post with comments
@@ -85,8 +85,8 @@ echo '  -m "product-hero.jpg,product-features.jpg" \'
 echo '  -c "Special launch offer - 50% off!" \'
 echo '  -m "discount-banner.jpg" \'
 echo '  -c "Limited time only!" \'
-echo '  -s "2024-12-25T09:00:00Z" \'
-echo '  -i "twitter-123,linkedin-456"'
+echo '  -s "2027-06-01T09:00:00Z" \'
+echo '  -i "bluesky-123,linkedin-456"'
 echo ""
 
 # Example 7: Multi-platform with same content
@@ -97,8 +97,8 @@ echo '  -c "Exciting announcement! 🎉" \'
 echo '  -m "announcement.jpg" \'
 echo '  -c "More details in the comments..." \'
 echo '  -m "details-infographic.jpg" \'
-echo '  -s "2024-12-31T12:00:00Z" \'
-echo '  -i "twitter-123,linkedin-456,facebook-789"'
+echo '  -s "2027-06-01T12:00:00Z" \'
+echo '  -i "bluesky-123,linkedin-456,facebook-789"'
 echo ""
 
 # Example 8: Comments without media
@@ -109,8 +109,8 @@ echo '  -c "Check out this amazing view! 🏔️" \'
 echo '  -m "mountain-photo.jpg" \'
 echo '  -c "Taken at sunrise this morning" \'
 echo '  -c "Location: Swiss Alps" \'
-echo '  -s "2024-12-31T12:00:00Z" \'
-echo '  -i "twitter-123"'
+echo '  -s "2027-06-01T12:00:00Z" \'
+echo '  -i "bluesky-123"'
 echo ""
 
 # Example 9: Product tutorial series
@@ -126,8 +126,8 @@ echo '  -m "signup-screen.jpg" \'
 echo '  -c "3. You'\''re ready to go! Start creating your first project" \'
 echo '  -m "dashboard-screen.jpg" \'
 echo '  -d 3 \'
-echo '  -s "2024-12-31T12:00:00Z" \'
-echo '  -i "twitter-123"'
+echo '  -s "2027-06-01T12:00:00Z" \'
+echo '  -i "bluesky-123"'
 echo ""
 
 # Example 10: Event coverage
@@ -143,8 +143,8 @@ echo '  -m "speaker2-photo.jpg" \'
 echo '  -c "Networking break! Great conversations happening" \'
 echo '  -m "networking-photo.jpg" \'
 echo '  -d 30 \'
-echo '  -s "2024-12-31T12:00:00Z" \'
-echo '  -i "twitter-123,linkedin-456"'
+echo '  -s "2027-06-01T12:00:00Z" \'
+echo '  -i "bluesky-123,linkedin-456"'
 echo ""
 
 echo "💡 Tips:"

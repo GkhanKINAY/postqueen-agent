@@ -74,7 +74,7 @@ Each item:
 {
   "integrationId": "<id from integrationList>",
   "isPremium": false,
-  "date": "2025-01-15T10:00:00.000Z",
+  "date": "2027-06-01T10:00:00.000Z",
   "shortLink": false,
   "type": "schedule",
   "postsAndComments": [{ "content": "<p>Hello world</p>", "attachments": [] }],

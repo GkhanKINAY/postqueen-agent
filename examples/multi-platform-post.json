@@ -1,6 +1,6 @@
 {
   "type": "schedule",
-  "date": "2024-12-25T12:00:00Z",
+  "date": "2027-06-01T12:00:00Z",
   "shortLink": true,
   "tags": [
     {
@@ -34,7 +34,8 @@
         }
       ],
       "settings": {
-        "__type": "EmptySettings"
+        "__type": "x",
+        "who_can_reply_post": "everyone"
       }
     },
     {

@@ -145,7 +145,7 @@ apps/cli/
 export POSTQUEEN_API_KEY=your_api_key
 
 # Create a post
-postqueen posts:create -c "Hello World!" -i "twitter-123"
+postqueen posts:create -c "Hello World!" -s "2027-06-01T12:00:00Z" -i "bluesky-123"
 
 # List posts
 postqueen posts:list

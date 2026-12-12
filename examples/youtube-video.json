@@ -1,6 +1,6 @@
 {
   "type": "schedule",
-  "date": "2024-12-25T09:00:00Z",
+  "date": "2027-06-01T09:00:00Z",
   "shortLink": true,
   "tags": [
     { "value": "tutorial", "label": "Tutorial" },
@@ -13,8 +13,8 @@
     "value": [{
       "content": "In this video, I'll show you how to build a powerful CLI tool for social media automation.\n\n⏱️ Timestamps:\n0:00 - Introduction\n2:15 - Setting up the project\n5:30 - Building the API client\n10:45 - Creating commands\n15:20 - Testing and deployment\n\n📚 Resources:\n- GitHub: https://github.com/yourrepo\n- Documentation: https://docs.example.com\n\n🔔 Subscribe for more TypeScript tutorials!",
       "image": [{
-        "id": "thumbnail1",
-        "path": "https://cdn.example.com/thumbnail.jpg"
+        "id": "video1",
+        "path": "https://cdn.example.com/tutorial-video.mp4"
       }]
     }],
     "settings": {
@@ -22,6 +22,10 @@
       "title": "Building a Social Media CLI Tool with TypeScript",
       "type": "public",
       "selfDeclaredMadeForKids": "no",
+      "thumbnail": {
+        "id": "thumbnail1",
+        "path": "https://cdn.example.com/thumbnail.jpg"
+      },
       "tags": [
         { "value": "typescript", "label": "TypeScript" },
         { "value": "cli", "label": "CLI" },
