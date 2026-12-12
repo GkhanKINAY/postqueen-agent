@@ -252,8 +252,7 @@ postqueen posts:settings <post-id> --settings '{"type":"unlisted"}'             
 # Replace the media of a post that has not been published (main post only; content, settings and date stay).
 # -m is the FULL new list: anything you leave out is removed. Every new file goes through postqueen upload first (Rule 2),
 # or comes from media:list. --clear removes every attachment; an empty -m is refused.
-# The post's current files are in its "image" field from posts:list (a JSON string). Only the paths are sent,
-# so a video cover or alt text those files had is dropped: if they have "thumbnail" or "alt", tell the user first.
+# Files that stay keep their cover and alt text (PostQueen v3.6.200 and later); a new file has none.
 postqueen posts:attachments <post-id> -m "$IMG1,$IMG2"
 postqueen posts:attachments <post-id> --clear
 ```

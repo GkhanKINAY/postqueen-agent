@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `media:status`: the help, the skill, the README, the npm page and `SUPPORTED_FILE_TYPES.md` decide by `ready`, not by `status`. Since PostQueen v3.6.195 the API answers an MP4 whose conversion failed with `status: "failed"`, `ready: true` and a `warning`, and that file is published as uploaded, while the skill told the agent to upload another file. A file that cannot be used answers `ready: false` with an `error`.
-- `posts:attachments` says what it cannot keep. It sends only each file's path, so a video cover or alt text the post's files had is dropped, even for a file that stays. No public route reads one post's current media, so the CLI cannot carry them over. The `--media` help, the skill, the README and the npm page say so, and the skill tells the agent to read the post's `image` from `posts:list` and tell the user before it replaces files that have a cover or alt text.
+- `posts:attachments` keeps the cover and alt text of a file that stays. The CLI sends only each file's path, and from PostQueen v3.6.200 the API keeps the cover and alt text the post already had for that path; before, they were lost. A new file has none. The `--media` help, the skill, the README and the npm page say so.
 - The `posts:create --help` examples that pass no `--settings` use a Bluesky channel ID instead of an X one, because X refuses a post without `who_can_reply_post`, drafts included. The X example with reply settings stays.
 - `media:list --search` says that a file from `postqueen upload` has no original name, so the search reads its stored name, the end of its path.
 - The skill says the date is required except with `-t now`.

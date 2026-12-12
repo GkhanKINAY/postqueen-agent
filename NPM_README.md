@@ -56,7 +56,7 @@ No PostQueen account yet? [Start a 7-day trial, $0 due today](https://app.postqu
 | `posts:delete <id>` | Delete a post |
 | `posts:status <id>` | Move a post between draft and scheduled |
 | `posts:settings <id>` | Change the settings of a post that has not been published |
-| `posts:attachments <id>` | Replace the media of a post that has not been published: `-m` with the full new list of paths, or `--clear` to remove them all. Only the paths are sent, so a cover or alt text the files had is dropped |
+| `posts:attachments <id>` | Replace the media of a post that has not been published: `-m` with the full new list of paths, or `--clear` to remove them all. Files that stay keep their cover and alt text (PostQueen v3.6.200 and later); a new file has none |
 | `posts:missing <id>` | List recent content on the network for a post that has no release ID |
 | `posts:connect <id>` | Connect a post to that content with `--release-id` |
 | `integrations:list` | List the connected channels |

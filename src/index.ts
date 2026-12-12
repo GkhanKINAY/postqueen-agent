@@ -245,7 +245,7 @@ yargs(hideBin(process.argv))
         })
         .option('media', {
           alias: 'm',
-          describe: 'Comma-separated media paths, from postqueen upload or media:list: the full new list, in order. Only the paths are sent, so a cover or alt text the post\'s files had is dropped',
+          describe: 'Comma-separated media paths, from postqueen upload or media:list: the full new list, in order. Files that stay keep their cover and alt text (PostQueen v3.6.200 and later); a new file has none',
           type: 'string',
         })
         .option('clear', {

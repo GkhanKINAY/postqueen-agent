@@ -273,9 +273,7 @@ export async function updatePostAttachments(args: any) {
     process.exit(1);
   }
 
-  // The id is a placeholder: PostQueen keeps the id of the media row with that path.
-  // Only the path goes: no public route reads one post's current media, so a
-  // cover or alt text a file had on the post cannot be carried over
+  // The id is a placeholder: PostQueen keeps the id of the media row with that path
   const attachments = paths.map((path: string) => ({
     id: Math.random().toString(36).substring(7),
     path,

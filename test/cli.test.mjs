@@ -320,13 +320,13 @@ test('media:status prints a failed conversion that can still be posted as the AP
   assert.match(answer.warning, /original file was kept/)
 })
 
-test('the help decides media:status by ready, and posts:attachments says it drops covers and alt text', async () => {
+test('the help decides media:status by ready, and posts:attachments says which files keep their cover and alt text', async () => {
   const status = await run(['media:status', '--help'])
   assert.equal(status.code, 0)
   assert.match(status.stdout, /once "ready" is true/)
   const attachments = await run(['posts:attachments', '--help'])
   assert.equal(attachments.code, 0)
-  assert.match(attachments.stdout.replace(/\s+/g, ' '), /a cover or alt text the post's files had is dropped/)
+  assert.match(attachments.stdout.replace(/\s+/g, ' '), /Files that stay keep their cover and alt text \(PostQueen v3\.6\.200 and later\); a new file has none/)
   assert.equal(requests.length, 0)
 })
 
