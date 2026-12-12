@@ -30,7 +30,7 @@ pnpm link --global
 # Now you can use it anywhere!
 postqueen --help
 postqueen posts:list
-postqueen posts:create -c "Hello!" -s "2026-12-31T12:00:00Z" -i "bluesky-123"
+postqueen posts:create -c "Hello!" -s "2027-06-01T12:00:00Z" -i "bluesky-123"
 
 # To unlink later
 pnpm unlink --global
@@ -44,7 +44,7 @@ pnpm unlink --global
 # From the monorepo root
 pnpm --filter postqueen start -- --help
 pnpm --filter postqueen start -- posts:list
-pnpm --filter postqueen start -- posts:create -c "Hello" -s "2026-12-31T12:00:00Z" -i "bluesky-123"
+pnpm --filter postqueen start -- posts:create -c "Hello" -s "2027-06-01T12:00:00Z" -i "bluesky-123"
 ```
 
 ## Option 4: Use npm/npx (After Publishing) 🌐
@@ -179,7 +179,7 @@ postqueen integrations:list
 # Create a test post
 postqueen posts:create \
   -c "Test post from CLI" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -t draft \
   -i "your-integration-id"
 ```
@@ -256,7 +256,7 @@ alias pz='postqueen'
 
 # Now you can use
 pz posts:list
-pz posts:create -c "Quick post" -s "2026-12-31T12:00:00Z" -i "bluesky-123"
+pz posts:create -c "Quick post" -s "2027-06-01T12:00:00Z" -i "bluesky-123"
 ```
 
 ## Production Deployment
@@ -314,7 +314,7 @@ postqueen --help
 postqueen integrations:list
 
 # 5. Start using!
-postqueen posts:create -c "My first post" -s "2026-12-31T12:00:00Z" -i "bluesky-123"
+postqueen posts:create -c "My first post" -s "2027-06-01T12:00:00Z" -i "bluesky-123"
 ```
 
 Now you can use `postqueen` from anywhere! 🚀

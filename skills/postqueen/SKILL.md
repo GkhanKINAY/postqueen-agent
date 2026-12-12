@@ -107,7 +107,7 @@ postqueen integrations:trigger <integration-id> <method> -d '{"key":"value"}'
 MEDIA=$(postqueen upload image.jpg | tail -n +2 | jq -r '.path')
 
 # 5. Post
-postqueen posts:create -c "Content" -m "$MEDIA" -s "2026-12-31T12:00:00Z" -i "<integration-id>"
+postqueen posts:create -c "Content" -m "$MEDIA" -s "2027-06-01T12:00:00Z" -i "<integration-id>"
 
 # 6. Analyze
 postqueen analytics:platform <integration-id> -d 30
@@ -184,10 +184,10 @@ A channel with `disabled` (switched off), `refreshNeeded` (has to be reconnected
 
 ```bash
 # Simple post (date is REQUIRED)
-postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -i "integration-id"
+postqueen posts:create -c "Content" -s "2027-06-01T12:00:00Z" -i "integration-id"
 
 # Draft post
-postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -t draft -i "integration-id"
+postqueen posts:create -c "Content" -s "2027-06-01T12:00:00Z" -t draft -i "integration-id"
 
 # Publish right away (no date needed)
 postqueen posts:create -c "Content" -t now -i "integration-id"
@@ -195,7 +195,7 @@ postqueen posts:create -c "Content" -t now -i "integration-id"
 # Post with media (upload each file FIRST, see Rule 2)
 IMG1=$(postqueen upload img1.jpg | tail -n +2 | jq -r '.path')
 IMG2=$(postqueen upload img2.jpg | tail -n +2 | jq -r '.path')
-postqueen posts:create -c "Content" -m "$IMG1,$IMG2" -s "2026-12-31T12:00:00Z" -i "integration-id"
+postqueen posts:create -c "Content" -m "$IMG1,$IMG2" -s "2027-06-01T12:00:00Z" -i "integration-id"
 
 # Post with comments (each with own media, every file uploaded first)
 MAIN=$(postqueen upload main.jpg | tail -n +2 | jq -r '.path')
@@ -206,17 +206,17 @@ postqueen posts:create \
   -c "Main post" -m "$MAIN" \
   -c "First comment" -m "$C1" \
   -c "Second comment" -m "$C2A,$C2B" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "integration-id"
 
 # Multi-platform post (the same --settings go to every channel, so mix only
 # channels that take the same settings, or use --json)
-postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -i "bluesky-id,mastodon-id"
+postqueen posts:create -c "Content" -s "2027-06-01T12:00:00Z" -i "bluesky-id,mastodon-id"
 
 # Platform-specific settings (a Pinterest Pin needs a board ID and an uploaded image)
 postqueen posts:create \
   -c "Content" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -m "$IMG1" \
   --settings '{"board":"<board id>","title":"My Pin"}' \
   -i "pinterest-id"
@@ -234,7 +234,7 @@ postqueen posts:create --json post.json
 postqueen posts:list
 
 # List posts in date range
-postqueen posts:list --startDate "2026-01-01T00:00:00Z" --endDate "2026-12-31T23:59:59Z"
+postqueen posts:list --startDate "2027-06-01T00:00:00Z" --endDate "2027-06-30T23:59:59Z"
 
 # Delete post
 postqueen posts:delete <post-id>
@@ -330,11 +330,13 @@ postqueen media:status <media-id>
 # Reuse a file uploaded before instead of uploading it again (newest first, 18 to a page)
 postqueen media:list
 postqueen media:list --search launch --page 2
+# --search matches the original name. A file uploaded with postqueen upload before PostQueen v3.6.200 has no
+# original name, so the search reads its stored name (the end of its path) instead; from v3.6.200 it is found by its own file name.
 postqueen media:list --type video    # or image, or image-static (JPEG and PNG only)
 
 # Workflow: Upload, extract the path, use it in a post
 VIDEO_PATH=$(postqueen upload video.mp4 | tail -n +2 | jq -r '.path')
-postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -m "$VIDEO_PATH" -i "tiktok-id" \
+postqueen posts:create -c "Content" -s "2027-06-01T12:00:00Z" -m "$VIDEO_PATH" -i "tiktok-id" \
   --settings '{"privacy_level":"PUBLIC_TO_EVERYONE","duet":false,"stitch":false,"comment":true,"autoAddMusic":"no","brand_content_toggle":false,"brand_organic_toggle":false,"content_posting_method":"DIRECT_POST"}'
 ```
 
@@ -358,7 +360,7 @@ COMMUNITY_NAME=$(echo "$COMMUNITY" | jq -r '.name')
 # Each needs the community "id" (as a string), its name as "subreddit", and a "title" of 3 to 200 characters; "url" is optional
 postqueen posts:create \
   -c "My post content" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings "{\"subreddit\":[{\"value\":{\"id\":\"$COMMUNITY_ID\",\"subreddit\":\"$COMMUNITY_NAME\",\"title\":\"Post Title\"}}]}" \
   -i "$LEMMY_ID"
 ```
@@ -371,7 +373,7 @@ PIN=$(postqueen upload pin.jpg | tail -n +2 | jq -r '.path')
 
 postqueen posts:create \
   -c "Pin description" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -m "$PIN" \
   --settings "{\"board\":\"$BOARD_ID\",\"title\":\"My Pin\"}" \
   -i "$PINTEREST_ID"
@@ -384,7 +386,7 @@ CHANNEL_ID=$(postqueen integrations:trigger "$DISCORD_ID" channels | tail -n +2 
 
 postqueen posts:create \
   -c "Release notes are out" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings "{\"channel\":\"$CHANNEL_ID\"}" \
   -i "$DISCORD_ID"
 ```
@@ -398,7 +400,7 @@ VIDEO_PATH=$(postqueen upload video.mp4 | tail -n +2 | jq -r '.path')
 # Use in post (TikTok needs every required setting, see Platform-Specific Examples)
 postqueen posts:create \
   -c "Check out my video!" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -m "$VIDEO_PATH" \
   --settings '{"privacy_level":"PUBLIC_TO_EVERYONE","duet":false,"stitch":false,"comment":true,"autoAddMusic":"no","brand_content_toggle":false,"brand_organic_toggle":false,"content_posting_method":"DIRECT_POST"}' \
   -i "tiktok-id"
@@ -419,7 +421,7 @@ postqueen posts:create \
   -c "Point one (2/4)" -m "$P1" \
   -c "Point two (3/4)" -m "$P2" \
   -c "Conclusion (4/4)" -m "$OUTRO" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -d 2 \
   --settings '{"who_can_reply_post":"everyone"}' \
   -i "x-id"
@@ -433,7 +435,7 @@ The `--json` file is sent to the API as the request body, so it uses the API's s
 cat > campaign.json << 'EOF'
 {
   "type": "schedule",
-  "date": "2026-12-31T12:00:00Z",
+  "date": "2027-06-01T12:00:00Z",
   "shortLink": true,
   "tags": [],
   "posts": [
@@ -493,7 +495,7 @@ fi
 # Create post with settings
 postqueen posts:create \
   -c "$CONTENT" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{"who_can_reply_post":"everyone"}' \
   -i "$INTEGRATION_ID"
 ```
@@ -505,9 +507,9 @@ postqueen posts:create \
 
 # Schedule posts for the week
 DATES=(
-  "2026-02-16T09:00:00Z"
-  "2026-02-17T09:00:00Z"
-  "2026-02-18T09:00:00Z"
+  "2027-06-07T09:00:00Z"
+  "2027-06-08T09:00:00Z"
+  "2027-06-09T09:00:00Z"
 )
 
 CONTENT=(
@@ -536,7 +538,7 @@ done
 
 CONTENT="Your post content"
 INTEGRATION_ID="bluesky-id"
-DATE="2026-12-31T12:00:00Z"
+DATE="2027-06-01T12:00:00Z"
 MAX_RETRIES=3
 
 for attempt in $(seq 1 $MAX_RETRIES); do
@@ -614,7 +616,7 @@ Platform-specific settings go in each post's `settings`. The backend adds the `_
 
 Pass settings directly:
 ```bash
-postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -m "$MEDIA_PATH" --settings '{"board":"<board id>"}' -i "pinterest-id"
+postqueen posts:create -c "Content" -s "2027-06-01T12:00:00Z" -m "$MEDIA_PATH" --settings '{"board":"<board id>"}' -i "pinterest-id"
 # Backend automatically adds "__type" based on integration ID
 ```
 
@@ -635,7 +637,7 @@ postqueen posts:create \
   -c "Main post" -m "$I1,$I2" \
   -c "Comment 1" -m "$CI" \
   -c "Comment 2" -m "$A1,$A2" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -d 5 \
   -i "integration-id"
 ```
@@ -657,8 +659,8 @@ Internally creates (note: every path is a PostQueen-uploaded `.path`, not a raw 
 ### Date Handling
 
 All dates use ISO 8601 format:
-- Schedule posts: `-s "2026-12-31T12:00:00Z"`
-- List posts: `--startDate "2026-01-01T00:00:00Z" --endDate "2026-12-31T23:59:59Z"`
+- Schedule posts: `-s "2027-06-01T12:00:00Z"`
+- List posts: `--startDate "2027-06-01T00:00:00Z" --endDate "2027-06-30T23:59:59Z"`
 - Defaults: `posts:list` uses 30 days ago to 30 days from now
 
 ### Media Upload Response
@@ -668,14 +670,14 @@ All dates use ISO 8601 format:
 Extract path for use in posts:
 ```bash
 MEDIA_PATH=$(postqueen upload image.jpg | tail -n +2 | jq -r '.path')
-postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -m "$MEDIA_PATH" -i "integration-id"
+postqueen posts:create -c "Content" -s "2027-06-01T12:00:00Z" -m "$MEDIA_PATH" -i "integration-id"
 ```
 
 ### JSON Mode vs CLI Flags
 
 **CLI flags** - Quick posts:
 ```bash
-postqueen posts:create -c "Content" -m "$MEDIA_PATH" -s "2026-12-31T12:00:00Z" -i "bluesky-id"
+postqueen posts:create -c "Content" -m "$MEDIA_PATH" -s "2027-06-01T12:00:00Z" -i "bluesky-id"
 ```
 
 **JSON mode** - Complex posts with multiple platforms and settings:
@@ -703,7 +705,7 @@ PIN=$(postqueen upload pin.jpg | tail -n +2 | jq -r '.path')
 # title (up to 100 characters) and link are optional.
 postqueen posts:create \
   -c "Pin description" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -m "$PIN" \
   --settings '{"board":"<board id>","title":"My Pin","link":"https://example.com"}' \
   -i "pinterest-id"
@@ -718,7 +720,7 @@ VIDEO_URL=$(postqueen upload video.mp4 | tail -n +2 | jq -r '.path')
 # selfDeclaredMadeForKids ("yes" or "no"), tags and thumbnail are optional.
 postqueen posts:create \
   -c "Video description" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{"title":"Video Title","type":"public","selfDeclaredMadeForKids":"no","tags":[{"value":"tech","label":"Tech"}]}' \
   -m "$VIDEO_URL" \
   -i "youtube-id"
@@ -737,7 +739,7 @@ VIDEO_URL=$(postqueen upload video.mp4 | tail -n +2 | jq -r '.path')
 # but only videos on TikTok Business: for AI photos there, disclose it in the caption instead.
 postqueen posts:create \
   -c "Video caption #fyp" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{"privacy_level":"PUBLIC_TO_EVERYONE","duet":false,"stitch":false,"comment":true,"autoAddMusic":"no","brand_content_toggle":false,"brand_organic_toggle":false,"content_posting_method":"DIRECT_POST"}' \
   -m "$VIDEO_URL" \
   -i "tiktok-id"
@@ -749,7 +751,7 @@ postqueen posts:create \
 # everyone, following, mentionedUsers, subscribers or verified. Use everyone unless asked otherwise.
 postqueen posts:create \
   -c "Post content" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{"who_can_reply_post":"everyone"}' \
   -i "x-id"
 ```
@@ -757,15 +759,15 @@ postqueen posts:create \
 ### LinkedIn
 ```bash
 # Personal profile post
-postqueen posts:create -c "Content" -s "2026-12-31T12:00:00Z" -i "linkedin-id"
+postqueen posts:create -c "Content" -s "2027-06-01T12:00:00Z" -i "linkedin-id"
 
 # A LinkedIn Page is its own channel (identifier linkedin-page): post to its integration ID
-postqueen posts:create -c "Company announcement" -s "2026-12-31T12:00:00Z" -i "linkedin-page-id"
+postqueen posts:create -c "Company announcement" -s "2027-06-01T12:00:00Z" -i "linkedin-page-id"
 
 # Two or more uploaded images as a swipeable carousel
 postqueen posts:create \
   -c "Content" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -m "$IMG1,$IMG2" \
   --settings '{"post_as_images_carousel":true,"carousel_name":"Launch"}' \
   -i "linkedin-id"
@@ -780,7 +782,7 @@ IMAGE_URL=$(postqueen upload image.jpg | tail -n +2 | jq -r '.path')
 # ("reel" is still accepted and publishes the same way). made_with_ai labels posts and stories.
 postqueen posts:create \
   -c "Caption #hashtag" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{"post_type":"post"}' \
   -m "$IMAGE_URL" \
   -i "instagram-id"
@@ -815,7 +817,7 @@ Client setup: https://docs.postqueen.ai/mcp/introduction
 3. **Settings schema mismatch** - Check `integrations:settings` for required fields
 4. **Media MUST be uploaded to PostQueen first** - ⚠️ **CRITICAL (Rule 2):** Every value passed to `-m` or to an `image` field in JSON mode must be a `.path` returned by `postqueen upload`. Raw local filenames (`image.jpg`) and external URLs (`https://...`) will be rejected. No exceptions: even a "quick test post" needs the upload step.
 5. **JSON escaping in shell** - Use single quotes for JSON: `--settings '{...}'`
-6. **Date format** - Must be ISO 8601: `"2026-12-31T12:00:00Z"` and is REQUIRED, except with `-t now`
+6. **Date format** - Must be ISO 8601: `"2027-06-01T12:00:00Z"` and is REQUIRED, except with `-t now`
 7. **Tool not found** - Only the tools in `integrations:settings` exist; any other name fails with `Tool not found`
 8. **Character limits** - Each platform has different limits, check `maxLength` in settings
 9. **Required settings** - Some platforms require specific settings: X `who_can_reply_post`, Lemmy `subreddit` (a list of communities, each with `id`, `subreddit` and `title`), YouTube `title` and `type`, TikTok (see its example), Instagram `post_type`, Pinterest `board`, Discord and Slack `channel`
@@ -840,11 +842,11 @@ postqueen integrations:settings <id>                  # Get settings schema, rul
 postqueen integrations:trigger <id> <method> -d '{}'  # Fetch dynamic data
 
 # Posting (date is REQUIRED, except with -t now)
-postqueen posts:create -c "text" -s "2026-12-31T12:00:00Z" -i "id"                  # Simple
-postqueen posts:create -c "text" -s "2026-12-31T12:00:00Z" -t draft -i "id"        # Draft
-postqueen posts:create -c "text" -m "$(postqueen upload img.jpg | tail -n +2 | jq -r '.path')" -s "2026-12-31T12:00:00Z" -i "id"  # With media (upload first, Rule 2)
-postqueen posts:create -c "main" -c "comment" -s "2026-12-31T12:00:00Z" -i "id"    # With comment
-postqueen posts:create -c "text" -s "2026-12-31T12:00:00Z" --settings '{}' -i "id" # Platform-specific
+postqueen posts:create -c "text" -s "2027-06-01T12:00:00Z" -i "id"                  # Simple
+postqueen posts:create -c "text" -s "2027-06-01T12:00:00Z" -t draft -i "id"        # Draft
+postqueen posts:create -c "text" -m "$(postqueen upload img.jpg | tail -n +2 | jq -r '.path')" -s "2027-06-01T12:00:00Z" -i "id"  # With media (upload first, Rule 2)
+postqueen posts:create -c "main" -c "comment" -s "2027-06-01T12:00:00Z" -i "id"    # With comment
+postqueen posts:create -c "text" -s "2027-06-01T12:00:00Z" --settings '{}' -i "id" # Platform-specific
 postqueen posts:create --json file.json                                             # Complex
 
 # Management

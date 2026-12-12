@@ -9,7 +9,7 @@ The PostQueen CLI supports platform-specific settings for each integration. Diff
 ```bash
 postqueen posts:create \
   -c "Your content" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '<json-settings>' \
   -i "integration-id"
 ```
@@ -33,7 +33,7 @@ In the JSON file, specify settings per integration:
 ```json
 {
   "type": "now",
-  "date": "2024-01-15T12:00:00Z",
+  "date": "2027-06-01T12:00:00Z",
   "shortLink": true,
   "tags": [],
   "posts": [{
@@ -65,7 +65,7 @@ The post goes to every community in the list, each with its own `title` and `url
 ```bash
 postqueen posts:create \
   -c "Post content here" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "subreddit": [{
       "value": {
@@ -91,7 +91,7 @@ postqueen posts:create \
 ```bash
 postqueen posts:create \
   -c "Video description here" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "title": "My Awesome Video",
     "type": "public",
@@ -119,7 +119,7 @@ postqueen posts:create \
 ```bash
 postqueen posts:create \
   -c "Tweet content" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "who_can_reply_post": "everyone"
   }' \
@@ -130,7 +130,7 @@ postqueen posts:create \
 ```bash
 postqueen posts:create \
   -c "Community tweet" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "community": "https://x.com/i/communities/1493446837214187523",
     "who_can_reply_post": "everyone"
@@ -149,7 +149,7 @@ postqueen posts:create \
 postqueen posts:create \
   -c "LinkedIn post" \
   -m "$IMG1,$IMG2,$IMG3" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "post_as_images_carousel": true,
     "carousel_name": "Product Showcase"
@@ -171,7 +171,7 @@ postqueen posts:create \
 postqueen posts:create \
   -c "Instagram post" \
   -m "$IMG1" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "post_type": "post",
     "is_trial_reel": false
@@ -184,7 +184,7 @@ postqueen posts:create \
 postqueen posts:create \
   -c "Story content" \
   -m "$IMG1" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "post_type": "story"
   }' \
@@ -224,7 +224,7 @@ Two independent axes decide whether a TikTok setting applies. A setting sent on 
 postqueen posts:create \
   -c "TikTok video description" \
   -m "$VIDEO" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   --settings '{
     "title": "Check this out!",
     "privacy_level": "PUBLIC_TO_EVERYONE",
@@ -266,7 +266,7 @@ For complex settings, it's easier to use JSON files:
 ```json
 {
   "type": "now",
-  "date": "2024-01-15T12:00:00Z",
+  "date": "2027-06-01T12:00:00Z",
   "shortLink": true,
   "tags": [],
   "posts": [{
@@ -308,7 +308,7 @@ postqueen posts:create --json lemmy-post.json
 ```json
 {
   "type": "schedule",
-  "date": "2024-12-25T12:00:00Z",
+  "date": "2027-06-01T12:00:00Z",
   "shortLink": true,
   "tags": [],
   "posts": [{
@@ -344,7 +344,7 @@ postqueen posts:create --json youtube-video.json
 ```json
 {
   "type": "now",
-  "date": "2024-01-15T12:00:00Z",
+  "date": "2027-06-01T12:00:00Z",
   "shortLink": true,
   "tags": [],
   "posts": [

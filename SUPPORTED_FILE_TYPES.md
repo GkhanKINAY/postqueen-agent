@@ -47,7 +47,7 @@ other video has to be ready first. Then decide by `ready`, not by `status`:
 # The first line of the output is a status line; the JSON follows it
 MEDIA_PATH=$(postqueen upload ./launch.png | tail -n +2 | jq -r '.path')
 
-postqueen posts:create -c "We just shipped" -m "$MEDIA_PATH" -s "2026-12-31T12:00:00Z" -i "integration-id"
+postqueen posts:create -c "We just shipped" -m "$MEDIA_PATH" -s "2027-06-01T12:00:00Z" -i "integration-id"
 ```
 
 A file uploaded before can go on a post again: `postqueen media:list --type image` lists the library, newest first.

@@ -127,7 +127,7 @@ PIN=$(postqueen upload pin.jpg | tail -n +2 | jq -r '.path')
 
 postqueen posts:create \
   -c "My pin description" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -m "$PIN" \
   --settings '{
     "board": "<board id>",
@@ -326,7 +326,7 @@ echo ""
 echo "📝 Creating post..."
 postqueen posts:create \
   -c "My pin description" \
-  -s "2026-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -m "$PIN" \
   --settings "{\"board\":\"$BOARD_ID\",\"title\":\"Interesting pin\"}" \
   -i "pinterest-123"

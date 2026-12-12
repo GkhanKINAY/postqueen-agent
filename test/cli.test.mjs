@@ -83,6 +83,9 @@ before(async () => {
         res.end(JSON.stringify([{ postId: 'post-1' }]))
       } else if (req.method === 'PUT' && /^\/public\/v1\/posts\/[^/]+\/attachments$/.test(url.pathname)) {
         res.end(JSON.stringify({ postId: url.pathname.split('/')[4], publishDate: date }))
+      } else if (req.method === 'POST' && url.pathname === '/public/v1/upload') {
+        res.statusCode = 201
+        res.end(JSON.stringify({ id: 'media-3', name: 'a1b2c3.png', originalName: 'launch.png', path: 'https://uploads.example/a1b2c3.png', status: 'ready' }))
       } else if (req.method === 'GET' && url.pathname === '/public/v1/media') {
         res.end(JSON.stringify({ pages: 3, results: [{ id: 'media-1', name: 'a.png', originalName: 'launch.png', path: 'https://uploads.example/a.png' }] }))
       } else if (req.method === 'GET' && url.pathname === '/public/v1/media/media-1/status') {
@@ -293,6 +296,18 @@ test('posts:create -t now needs no date and sends the current time', async () =>
   const missing = await run(['posts:create', '-c', 'later', '-i', 'int-1'])
   assert.equal(missing.code, 1)
   assert.equal(requests.length, 0)
+})
+
+test('upload sends the file under its own name, without the folders above it', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'postqueen-cli-upload-'))
+  const file = join(dir, 'launch.png')
+  writeFileSync(file, 'not really a png')
+  const { code, stdout } = await run(['upload', file])
+  assert.equal(code, 0)
+  assert.match(stdout, /^✅ File uploaded successfully!\n/)
+  assert.equal(requests[0].path, '/public/v1/upload')
+  assert.match(requests[0].body, /filename="launch\.png"/)
+  assert.doesNotMatch(requests[0].body, new RegExp(`filename="[^"]*postqueen-cli-upload-`))
 })
 
 test('media:list refuses a page below 1 before calling the API', async () => {

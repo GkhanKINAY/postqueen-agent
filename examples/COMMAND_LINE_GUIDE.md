@@ -11,7 +11,7 @@ Repeat `-c` and `-m` to create a post with comments that have their own media.
 postqueen posts:create \
   -c "content" -m "media" \
   -c "content" -m "media" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "integration-id"
 ```
 
@@ -32,7 +32,7 @@ Every post needs a date (`-s`, ISO 8601), unless `-t now` publishes it at once, 
 ```bash
 postqueen posts:create \
   -c "Hello World!" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -42,7 +42,7 @@ postqueen posts:create \
 postqueen posts:create \
   -c "Check out these photos!" \
   -m "photo1.jpg,photo2.jpg,photo3.jpg" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -59,7 +59,7 @@ postqueen posts:create \
   -m "comment1-image.jpg" \
   -c "Second comment 🎨" \
   -m "comment2-img1.jpg,comment2-img2.jpg" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -77,7 +77,7 @@ postqueen posts:create \
   -c "Main post" \
   -c "First comment; with a semicolon!" \
   -c "Second comment; with multiple; semicolons; works fine!" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -98,7 +98,7 @@ postqueen posts:create \
   -c "Conclusion 🎉 (5/5)" \
   -m "thread5.jpg" \
   -d 2 \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -113,7 +113,7 @@ postqueen posts:create \
   -c "Taken at 6:30 PM" \
   -c "Location: Santa Monica Beach" \
   -c "Camera: iPhone 15 Pro" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -128,7 +128,7 @@ postqueen posts:create \
   -c "Big announcement! 🎉" \
   -m "announcement.jpg" \
   -c "More details coming soon..." \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123,linkedin-456,facebook-789"
 ```
 
@@ -143,7 +143,7 @@ postqueen posts:create \
   -c "Special launch offer: 50% off!" \
   -m "discount-banner.jpg" \
   -c "Limited to first 100 customers!" \
-  -s "2024-12-25T09:00:00Z" \
+  -s "2027-06-01T09:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -163,7 +163,7 @@ postqueen posts:create \
   -m "step3-screenshot.jpg" \
   -c "That's it! You're all set 🎉" \
   -d 3 \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -191,7 +191,7 @@ postqueen posts:create \
   -c "First content"  -m "first-media.jpg" \
   -c "Second content" -m "second-media.jpg" \
   -c "Third content"  -m "third-media.jpg" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -212,7 +212,7 @@ postqueen posts:create \
   -c "Comment 1" \
   -c "Comment 2" \
   -d 10 \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -245,7 +245,7 @@ postqueen posts:create \
   -m "img2.jpg" \
   -c "Tweet 3/3" \
   -m "img3.jpg" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -257,13 +257,13 @@ In bash, you may need to escape some characters:
 # Single quotes prevent interpolation
 postqueen posts:create \
   -c 'Message with $variables and "quotes"' \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 
 # Or use backslashes
 postqueen posts:create \
   -c "Message with \$variables and \"quotes\"" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -296,7 +296,7 @@ postqueen posts:create \
   -c "Post 1" -m "img1.jpg" \
   -c "Post 2" \
   -c "Post 3" -m "img3.jpg" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 
 # Result:
@@ -312,7 +312,7 @@ postqueen posts:create \
   -c "Post 1" -m "img1.jpg" \
   -c "Post 2" -m "" \
   -c "Post 3" -m "img3.jpg" \
-  -s "2024-12-31T12:00:00Z" \
+  -s "2027-06-01T12:00:00Z" \
   -i "bluesky-123"
 ```
 
@@ -342,7 +342,7 @@ postqueen posts:create \
   -c "💰 Special launch pricing: 50% off for early adopters!" \
   -m "$PRICING" \
   -c "🔗 Get started: https://example.com/productx" \
-  -s "2024-12-25T09:00:00Z" \
+  -s "2027-06-01T09:00:00Z" \
   -d 60 \
   -i "bluesky-123,linkedin-456,facebook-789"
 

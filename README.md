@@ -64,7 +64,7 @@ npm install -g postqueen
 postqueen auth:login
 
 postqueen integrations:list
-postqueen posts:create -c "Hello from the terminal" -s "2026-12-31T12:00:00Z" -i "<integration-id>"
+postqueen posts:create -c "Hello from the terminal" -s "2027-06-01T12:00:00Z" -i "<integration-id>"
 ```
 
 Some networks need settings of their own before they accept a post. X, for example, needs `who_can_reply_post`. Run `postqueen integrations:settings <integration-id>` to see what a channel needs, and pass it with `--settings '<json>'`.
@@ -96,7 +96,7 @@ No PostQueen account yet? [Start a 7-day trial, $0 due today](https://app.postqu
 | `auth:login` | Sign in through your browser and store a token. `--no-browser` prints the link instead of opening it. With `--auth-server` or `POSTQUEEN_AUTH_SERVER`, log in through a device-flow auth server you run yourself |
 | `auth:logout` | Remove the credentials `auth:login` stored |
 
-Media goes in two steps: `upload` returns a `path`, and that path goes into `posts:create -m`. A video comes back `processing`: run `media:status <id>` until `ready` is `true`, and use the path that answer gives. `ready: false` with an `error` means the file cannot be used. `media:list` finds a file you uploaded before. The [command reference](https://docs.postqueen.ai/cli/command-reference) has every flag.
+Media goes in two steps: `upload` returns a `path`, and that path goes into `posts:create -m`. A video comes back `processing`: run `media:status <id>` until `ready` is `true`, and use the path that answer gives. `ready: false` with an `error` means the file cannot be used. `media:list` finds a file you uploaded before. A file uploaded with `postqueen upload` before PostQueen v3.6.200 has no original name, so `--search` reads its stored name instead; from v3.6.200 it is found by its own file name. The [command reference](https://docs.postqueen.ai/cli/command-reference) has every flag.
 
 ### Output
 

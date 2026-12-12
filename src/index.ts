@@ -78,11 +78,11 @@ yargs(hideBin(process.argv))
           return true;
         })
         .example(
-          '$0 posts:create -c "Hello World!" -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
+          '$0 posts:create -c "Hello World!" -s "2027-06-01T12:00:00Z" -i "bluesky-123"',
           'Simple scheduled post'
         )
         .example(
-          '$0 posts:create -c "Draft post" -s "2024-12-31T12:00:00Z" -t draft -i "bluesky-123"',
+          '$0 posts:create -c "Draft post" -s "2027-06-01T12:00:00Z" -t draft -i "bluesky-123"',
           'Create draft post'
         )
         .example(
@@ -90,19 +90,19 @@ yargs(hideBin(process.argv))
           'Publish right away'
         )
         .example(
-          '$0 posts:create -c "Main post" -m "$IMG1,$IMG2" -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
+          '$0 posts:create -c "Main post" -m "$IMG1,$IMG2" -s "2027-06-01T12:00:00Z" -i "bluesky-123"',
           'Post with two images (each a path returned by postqueen upload)'
         )
         .example(
-          '$0 posts:create -c "Main post" -m "$IMG1" -c "First comment" -m "$IMG2" -c "Second comment" -m "$IMG3,$IMG4" -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
+          '$0 posts:create -c "Main post" -m "$IMG1" -c "First comment" -m "$IMG2" -c "Second comment" -m "$IMG3,$IMG4" -s "2027-06-01T12:00:00Z" -i "bluesky-123"',
           'Post with comments, each having their own uploaded media'
         )
         .example(
-          '$0 posts:create -c "Main" -c "Comment with semicolon; see?" -c "Another!" -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
+          '$0 posts:create -c "Main" -c "Comment with semicolon; see?" -c "Another!" -s "2027-06-01T12:00:00Z" -i "bluesky-123"',
           'Comments can contain semicolons'
         )
         .example(
-          '$0 posts:create -c "Thread 1/3" -c "Thread 2/3" -c "Thread 3/3" -d 5 -s "2024-12-31T12:00:00Z" -i "bluesky-123"',
+          '$0 posts:create -c "Thread 1/3" -c "Thread 2/3" -c "Thread 3/3" -d 5 -s "2027-06-01T12:00:00Z" -i "bluesky-123"',
           'Bluesky thread with 5 minute delay'
         )
         .example(
@@ -110,15 +110,15 @@ yargs(hideBin(process.argv))
           'Complex post from JSON file'
         )
         .example(
-          '$0 posts:create -c "Pin description" -m "$IMAGE" -s "2024-12-31T12:00:00Z" --settings \'{"board":"<board id>","title":"My Pin"}\' -i "pinterest-123"',
+          '$0 posts:create -c "Pin description" -m "$IMAGE" -s "2027-06-01T12:00:00Z" --settings \'{"board":"<board id>","title":"My Pin"}\' -i "pinterest-123"',
           'Pinterest Pin (image uploaded first) on a board from the boards tool'
         )
         .example(
-          '$0 posts:create -c "Video description" -m "$VIDEO" -s "2024-12-31T12:00:00Z" --settings \'{"title":"My Video","type":"public","tags":[{"value":"tech","label":"Tech"}]}\' -i "youtube-123"',
+          '$0 posts:create -c "Video description" -m "$VIDEO" -s "2027-06-01T12:00:00Z" --settings \'{"title":"My Video","type":"public","tags":[{"value":"tech","label":"Tech"}]}\' -i "youtube-123"',
           'YouTube video (uploaded first) with title and tags'
         )
         .example(
-          '$0 posts:create -c "Tweet content" -s "2024-12-31T12:00:00Z" --settings \'{"who_can_reply_post":"everyone"}\' -i "twitter-123"',
+          '$0 posts:create -c "Tweet content" -s "2027-06-01T12:00:00Z" --settings \'{"who_can_reply_post":"everyone"}\' -i "twitter-123"',
           'X (Twitter) post with reply settings'
         );
     },
@@ -143,7 +143,7 @@ yargs(hideBin(process.argv))
         })
         .example('$0 posts:list', 'List all posts (last 30 days to next 30 days)')
         .example(
-          '$0 posts:list --startDate "2024-01-01T00:00:00Z" --endDate "2024-12-31T23:59:59Z"',
+          '$0 posts:list --startDate "2027-06-01T00:00:00Z" --endDate "2027-06-30T23:59:59Z"',
           'List posts for a specific date range'
         )
         .example(
@@ -443,7 +443,7 @@ yargs(hideBin(process.argv))
           default: 1,
         })
         .option('search', {
-          describe: 'Only files whose original name contains this text, in any case. A file from postqueen upload has no original name, so its stored name (the end of its path) is searched instead',
+          describe: 'Only files whose original name contains this text, in any case. A file uploaded with postqueen upload before PostQueen v3.6.200 has no original name, so the search reads its stored name (the end of its path) instead; from v3.6.200 it is found by its own file name',
           type: 'string',
         })
         .option('type', {
